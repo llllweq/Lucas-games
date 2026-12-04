@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lucas Games</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#12141a;color:#e8e8ef;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -15,6 +15,23 @@ header h1{margin:0;font-size:22px;cursor:pointer}header h1 span{color:#7c5cff}
 button.btn{background:#2a2e3a;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}button.btn:hover{background:#7c5cff}
 #game-frame{width:100%;height:calc(100vh - 140px);min-height:480px;border:0;border-radius:10px;background:#000;display:block}
 body.playing #grid{display:none}body.playing #player{display:block}
+html{-webkit-text-size-adjust:100%}
+#player{-webkit-overflow-scrolling:touch}
+#game-frame{width:100%;height:calc(100vh - 140px);height:calc(100dvh - 140px);touch-action:manipulation}
+body.playing{overscroll-behavior:none}
+body.fake-fs{overflow:hidden}
+body.fake-fs #game-frame{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;border-radius:0;z-index:1000}
+#exitfs{display:none;position:fixed;top:10px;right:10px;z-index:1001;min-height:48px}
+body.fake-fs #exitfs{display:block}
+/* phones: single column */
+@media (max-width:599px){#grid{grid-template-columns:1fr;padding:16px}.tile{height:120px}#player{padding:8px}#game-frame{height:calc(100dvh - 120px);min-height:360px}}
+/* tablet / iPad: two columns */
+@media (min-width:600px) and (max-width:1023px){#grid{grid-template-columns:repeat(2,1fr);gap:20px}.tile{height:160px;font-size:72px}.card .name{font-size:20px;padding:16px}}
+/* desktop with mouse: big multi-column tiles with hover lift */
+@media (min-width:1024px) and (hover:hover){#grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}.tile{height:150px;font-size:64px}.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.5)}}
+/* touch devices: no hover dependence, 48px+ tap targets */
+@media (hover:none),(pointer:coarse){.card:hover{transform:none}.card:active{transform:scale(.98);border-color:#7c5cff}button.btn{min-height:48px;min-width:48px;padding:12px 18px;font-size:17px}.card{min-height:48px}}
+@media (orientation:landscape) and (max-height:500px){header{padding:6px 14px}.bar{margin-bottom:4px}#game-frame{height:calc(100dvh - 100px);min-height:240px}}
 </style></head><body>
 <header><h1 id="home"><span>Lucas</span> Games</h1></header>
 <main>
@@ -22,6 +39,7 @@ body.playing #grid{display:none}body.playing #player{display:block}
 <section id="player">
 <div class="bar"><button class="btn" id="back">&larr; All games</button><h2 id="title"></h2><button class="btn" id="fs">&#x26F6; Fullscreen</button></div>
 <iframe id="game-frame" title="Game" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+<button class="btn" id="exitfs">&times; Exit</button>
 </section>
 </main>
 <script>
@@ -39,9 +57,12 @@ b.innerHTML='<div class="tile" style="background:'+g.color+'">'+g.icon+'</div><d
 b.onclick=function(){location.hash=g.id};grid.appendChild(b)});
 function route(){var id=location.hash.slice(1),g=games.find(function(x){return x.id===id});
 if(g){title.textContent=g.name;if(frame.getAttribute('src')!=='./'+g.id+'/')frame.src='./'+g.id+'/';document.body.classList.add('playing');document.title=g.name+' – Lucas Games';frame.focus()}
-else{frame.removeAttribute('src');frame.src='about:blank';document.body.classList.remove('playing');document.title='Lucas Games'}}
+else{document.body.classList.remove('fake-fs');frame.removeAttribute('src');frame.src='about:blank';document.body.classList.remove('playing');document.title='Lucas Games'}}
 function home(){history.pushState(null,'',location.pathname);route()}
 document.getElementById('back').onclick=home;document.getElementById('home').onclick=home;
-document.getElementById('fs').onclick=function(){var f=frame.requestFullscreen||frame.webkitRequestFullscreen;if(f)f.call(frame)};
+document.getElementById('fs').onclick=function(){var f=frame.requestFullscreen||frame.webkitRequestFullscreen||frame.webkitEnterFullscreen;
+if(f){try{var r=f.call(frame);if(r&&r.catch)r.catch(function(){document.body.classList.add('fake-fs')});return}catch(e){}}document.body.classList.add('fake-fs')};
+document.getElementById('exitfs').onclick=function(){document.body.classList.remove('fake-fs')};
+function fit(){window.scrollTo(0,0)}window.addEventListener('orientationchange',function(){setTimeout(fit,250)});window.addEventListener('resize',fit);
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();
 </script></body></html>
