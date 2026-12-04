@@ -1,0 +1,2126 @@
+[
+{
+"id": "2048",
+"name": "2048",
+"cat": "Puzzle",
+"path": "2048/",
+"thumb": "thumbs/2048.webp",
+"src": "https://github.com/gabrielecirulli/2048",
+"license": "MIT"
+},
+{
+"id": "tower-defense",
+"name": "3D Tower Defense",
+"cat": "Strategy",
+"path": "g/tower-defense/",
+"thumb": "thumbs/tower-defense.webp",
+"src": "https://github.com/Casmo/tower-defense",
+"license": "MIT"
+},
+{
+"id": "adarkroom",
+"name": "A Dark Room",
+"cat": "Idle & Clicker",
+"path": "adarkroom/",
+"thumb": "thumbs/adarkroom.webp",
+"src": "https://github.com/doublespeakgames/adarkroom",
+"license": "MPL-2.0"
+},
+{
+"id": "javascript-aces-up-solitaire",
+"name": "Aces Up Solitaire",
+"cat": "Board & Card",
+"path": "g/javascript-aces-up-solitaire/",
+"thumb": "thumbs/javascript-aces-up-solitaire.webp",
+"src": "https://github.com/milsaware/Javascript-Aces-Up-Solitaire",
+"license": "GPL-3.0"
+},
+{
+"id": "javascript-ai-rock-paper-scissors",
+"name": "AI Rock Paper Scissors",
+"cat": "Board & Card",
+"path": "g/javascript-ai-rock-paper-scissors/",
+"thumb": "thumbs/javascript-ai-rock-paper-scissors.webp",
+"src": "https://github.com/milsaware/Javascript-AI-Rock-Paper-Scissors",
+"license": "GPL-3.0"
+},
+{
+"id": "alieninvasion",
+"name": "Alien Invasion",
+"cat": "Shooter",
+"path": "g/alieninvasion/",
+"thumb": "thumbs/alieninvasion.webp",
+"src": "https://github.com/cykod/AlienInvasion",
+"license": "GPL-2.0"
+},
+{
+"id": "hc-archery",
+"name": "Archery",
+"cat": "Arcade",
+"path": "g/hc-archery/",
+"thumb": "thumbs/hc-archery.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "arrowpathpuzzle",
+"name": "Arrow Path Puzzle",
+"cat": "Puzzle",
+"path": "g/arrowpathpuzzle/",
+"thumb": "thumbs/arrowpathpuzzle.webp",
+"src": "https://github.com/rakeshid03/arrowpathpuzzle",
+"license": "MIT"
+},
+{
+"id": "hc-asteroids",
+"name": "Asteroids",
+"cat": "Shooter",
+"path": "g/hc-asteroids/",
+"thumb": "thumbs/hc-asteroids.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "html5-asteroids",
+"name": "Asteroids Classic",
+"cat": "Arcade",
+"path": "g/html5-asteroids/",
+"thumb": "thumbs/html5-asteroids.webp",
+"src": "https://github.com/dmcinnes/HTML5-Asteroids",
+"license": "MIT"
+},
+{
+"id": "astray",
+"name": "Astray",
+"cat": "Puzzle",
+"path": "g/astray/",
+"thumb": "thumbs/astray.webp",
+"src": "https://github.com/wwwtyro/Astray",
+"license": "Unlicense"
+},
+{
+"id": "avabranch",
+"name": "Avabranch",
+"cat": "Arcade",
+"path": "g/avabranch/",
+"thumb": "thumbs/avabranch.webp",
+"src": "https://github.com/Zolmeister/avabranch",
+"license": "MIT"
+},
+{
+"id": "baghchal",
+"name": "Bagh Chal",
+"cat": "Board & Card",
+"path": "g/baghchal/",
+"thumb": "thumbs/baghchal.webp",
+"src": "https://github.com/sumn2u/baghchal",
+"license": "BSD-3-Clause"
+},
+{
+"id": "hc-battleship",
+"name": "Battleship",
+"cat": "Board & Card",
+"path": "g/hc-battleship/",
+"thumb": "thumbs/hc-battleship.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "beatrix",
+"name": "Beatrix",
+"cat": "Arcade",
+"path": "g/beatrix/",
+"thumb": "thumbs/beatrix.webp",
+"src": "https://github.com/cxong/Beatrix",
+"license": "MIT"
+},
+{
+"id": "big2small",
+"name": "Big2Small",
+"cat": "Puzzle",
+"path": "g/big2small/",
+"thumb": "thumbs/big2small.webp",
+"src": "https://github.com/mdsteele/big2small",
+"license": "GPL-3.0"
+},
+{
+"id": "sgt-blackbox",
+"name": "Black Box",
+"cat": "Logic Puzzles",
+"path": "g/sgt-blackbox/",
+"thumb": "thumbs/sgt-blackbox.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "black-hole-square",
+"name": "Black Hole Square",
+"cat": "Puzzle",
+"path": "g/black-hole-square/",
+"thumb": "thumbs/black-hole-square.webp",
+"src": "https://github.com/Quinten/black-hole-square",
+"license": "MIT"
+},
+{
+"id": "hc-blackjack",
+"name": "Blackjack",
+"cat": "Board & Card",
+"path": "g/hc-blackjack/",
+"thumb": "thumbs/hc-blackjack.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "blicblock-js",
+"name": "Blicblock",
+"cat": "Puzzle",
+"path": "g/blicblock-js/",
+"thumb": "thumbs/blicblock-js.webp",
+"src": "https://github.com/cheshire137/blicblock-js",
+"license": "MIT"
+},
+{
+"id": "blockninja",
+"name": "Block Ninja",
+"cat": "Arcade",
+"path": "g/blockninja/",
+"thumb": "thumbs/blockninja.webp",
+"src": "https://github.com/ishaanSh06/BlockNinja",
+"license": "BSD-3-Clause"
+},
+{
+"id": "blockrain-js",
+"name": "Blockrain",
+"cat": "Arcade",
+"path": "g/blockrain-js/",
+"thumb": "thumbs/blockrain-js.webp",
+"src": "https://github.com/Aerolab/blockrain.js",
+"license": "MIT"
+},
+{
+"id": "bouble",
+"name": "Bouble",
+"cat": "Arcade",
+"path": "g/bouble/",
+"thumb": "thumbs/bouble.webp",
+"src": "https://github.com/bocaletto-luca/Bouble",
+"license": "GPL-3.0"
+},
+{
+"id": "bounce",
+"name": "Bounce",
+"cat": "Arcade",
+"path": "g/bounce/",
+"thumb": "thumbs/bounce.webp",
+"src": "https://github.com/import-this/bounce",
+"license": "BSD-3-Clause"
+},
+{
+"id": "hc-breakout",
+"name": "Breakout",
+"cat": "Arcade",
+"path": "g/hc-breakout/",
+"thumb": "thumbs/hc-breakout.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "javascript-breakout",
+"name": "Breakout (Jake Gordon)",
+"cat": "Arcade",
+"path": "g/javascript-breakout/",
+"thumb": "thumbs/javascript-breakout.webp",
+"src": "https://github.com/jakesgordon/javascript-breakout",
+"license": "MIT"
+},
+{
+"id": "sgt-bridges",
+"name": "Bridges",
+"cat": "Logic Puzzles",
+"path": "g/sgt-bridges/",
+"thumb": "thumbs/sgt-bridges.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-bubble-shooter",
+"name": "Bubble Shooter",
+"cat": "Arcade",
+"path": "g/hc-bubble-shooter/",
+"thumb": "thumbs/hc-bubble-shooter.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "bullethell",
+"name": "Bullet Hell",
+"cat": "Shooter",
+"path": "g/bullethell/",
+"thumb": "thumbs/bullethell.webp",
+"src": "https://github.com/selenebun/bullethell",
+"license": "MIT"
+},
+{
+"id": "javascript-card-memory-game",
+"name": "Card Memory",
+"cat": "Puzzle",
+"path": "g/javascript-card-memory-game/",
+"thumb": "thumbs/javascript-card-memory-game.webp",
+"src": "https://github.com/milsaware/Javascript-Card-Memory-Game",
+"license": "GPL-3.0"
+},
+{
+"id": "carrot-defense",
+"name": "Carrot Defense",
+"cat": "Strategy",
+"path": "g/carrot-defense/",
+"thumb": "thumbs/carrot-defense.webp",
+"src": "https://github.com/ALGSN1386/carrot-defense",
+"license": "MIT"
+},
+{
+"id": "hc-checkers",
+"name": "Checkers",
+"cat": "Board & Card",
+"path": "g/hc-checkers/",
+"thumb": "thumbs/hc-checkers.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "hc-chess",
+"name": "Chess",
+"cat": "Board & Card",
+"path": "g/hc-chess/",
+"thumb": "thumbs/hc-chess.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "chess",
+"name": "Chess (Attogram)",
+"cat": "Board & Card",
+"path": "g/chess/",
+"thumb": "thumbs/chess.webp",
+"src": "https://github.com/attogram/chess",
+"license": "MIT"
+},
+{
+"id": "chinesechessonline",
+"name": "Chinese Chess",
+"cat": "Board & Card",
+"path": "g/chinesechessonline/",
+"thumb": "thumbs/chinesechessonline.webp",
+"src": "https://github.com/frei-x/ChineseChessOnline",
+"license": "MIT"
+},
+{
+"id": "csnake",
+"name": "Circular Snake",
+"cat": "Arcade",
+"path": "g/csnake/",
+"thumb": "thumbs/csnake.webp",
+"src": "https://github.com/michelebucelli/csnake",
+"license": "GPL-3.0"
+},
+{
+"id": "civis",
+"name": "Civis",
+"cat": "Strategy",
+"path": "g/civis/",
+"thumb": "thumbs/civis.webp",
+"src": "https://github.com/Venerons/civis",
+"license": "GPL-3.0"
+},
+{
+"id": "cla-go",
+"name": "Cla-Go",
+"cat": "Shooter",
+"path": "g/cla-go/",
+"thumb": "thumbs/cla-go.webp",
+"src": "https://github.com/Kwusv55/Cla-Go",
+"license": "MIT"
+},
+{
+"id": "classic-pool",
+"name": "Classic 8-Ball Pool",
+"cat": "Board & Card",
+"path": "g/classic-pool/",
+"thumb": "thumbs/classic-pool.webp",
+"src": "https://github.com/henshmi/Classic-Pool-Game",
+"license": "MIT"
+},
+{
+"id": "javascript-clock-patience-solitaire",
+"name": "Clock Patience",
+"cat": "Board & Card",
+"path": "g/javascript-clock-patience-solitaire/",
+"thumb": "thumbs/javascript-clock-patience-solitaire.webp",
+"src": "https://github.com/milsaware/Javascript-Clock-Patience-Solitaire",
+"license": "GPL-3.0"
+},
+{
+"id": "clumsy-bird",
+"name": "Clumsy Bird",
+"cat": "Arcade",
+"path": "g/clumsy-bird/",
+"thumb": "thumbs/clumsy-bird.webp",
+"src": "https://github.com/ellisonleao/clumsy-bird",
+"license": "GPL-3.0"
+},
+{
+"id": "connect4",
+"name": "Connect 4 (Phaser)",
+"cat": "Board & Card",
+"path": "g/connect4/",
+"thumb": "thumbs/connect4.webp",
+"src": "https://github.com/iammanish17/Connect4",
+"license": "MIT"
+},
+{
+"id": "hc-connect-four",
+"name": "Connect Four",
+"cat": "Board & Card",
+"path": "g/hc-connect-four/",
+"thumb": "thumbs/hc-connect-four.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "c4",
+"name": "Connect Four (C4)",
+"cat": "Board & Card",
+"path": "g/c4/",
+"thumb": "thumbs/c4.webp",
+"src": "https://github.com/kenrick95/c4",
+"license": "MIT"
+},
+{
+"id": "corona-market",
+"name": "Corona Market",
+"cat": "Arcade",
+"path": "g/corona-market/",
+"thumb": "thumbs/corona-market.webp",
+"src": "https://github.com/dordchn/corona-market",
+"license": "GPL-3.0"
+},
+{
+"id": "covid-fighters",
+"name": "Covid Fighters",
+"cat": "Arcade",
+"path": "g/covid-fighters/",
+"thumb": "thumbs/covid-fighters.webp",
+"src": "https://github.com/sagnikghoshcr7/Covid-Fighters",
+"license": "MIT"
+},
+{
+"id": "crayon-contraptions",
+"name": "Crayon Contraptions",
+"cat": "Puzzle",
+"path": "g/crayon-contraptions/",
+"thumb": "thumbs/crayon-contraptions.webp",
+"src": "https://github.com/winchxyz/crayon-contraptions",
+"license": "MIT"
+},
+{
+"id": "sgt-cube",
+"name": "Cube",
+"cat": "Logic Puzzles",
+"path": "g/sgt-cube/",
+"thumb": "thumbs/sgt-cube.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "cube-wars",
+"name": "Cube Wars",
+"cat": "Shooter",
+"path": "g/cube-wars/",
+"thumb": "thumbs/cube-wars.webp",
+"src": "https://github.com/shaoruu/cube-wars",
+"license": "MIT"
+},
+{
+"id": "custom-tetris",
+"name": "Custom Tetris",
+"cat": "Arcade",
+"path": "g/custom-tetris/",
+"thumb": "thumbs/custom-tetris.webp",
+"src": "https://github.com/ondras/custom-tetris",
+"license": "BSD-3-Clause"
+},
+{
+"id": "eloquentjs-a-platform-game",
+"name": "Dark Blue Platformer",
+"cat": "Platformer",
+"path": "g/eloquentjs-a-platform-game/",
+"thumb": "thumbs/eloquentjs-a-platform-game.webp",
+"src": "https://github.com/rubychi/eloquentjs-a-platform-game",
+"license": "MIT"
+},
+{
+"id": "javascript-delta",
+"name": "Delta",
+"cat": "Shooter",
+"path": "g/javascript-delta/",
+"thumb": "thumbs/javascript-delta.webp",
+"src": "https://github.com/jakesgordon/javascript-delta",
+"license": "MIT"
+},
+{
+"id": "hc-dice-roll-simulator",
+"name": "Dice Roll Simulator",
+"cat": "Board & Card",
+"path": "g/hc-dice-roll-simulator/",
+"thumb": "thumbs/hc-dice-roll-simulator.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sgt-dominosa",
+"name": "Dominosa",
+"cat": "Logic Puzzles",
+"path": "g/sgt-dominosa/",
+"thumb": "thumbs/sgt-dominosa.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "dragon-palm",
+"name": "Dragon Palm",
+"cat": "Arcade",
+"path": "g/dragon-palm/",
+"thumb": "thumbs/dragon-palm.webp",
+"src": "https://github.com/0xe25f/dragon-palm",
+"license": "MIT"
+},
+{
+"id": "drunkenviking",
+"name": "Drunken Viking",
+"cat": "Puzzle",
+"path": "g/drunkenviking/",
+"thumb": "thumbs/drunkenviking.webp",
+"src": "https://github.com/cxong/DrunkenViking",
+"license": "MIT"
+},
+{
+"id": "EightQueens",
+"name": "Eight Queens",
+"cat": "Puzzle",
+"path": "g/EightQueens/",
+"thumb": "thumbs/EightQueens.webp",
+"src": "https://github.com/attogram/EightQueens",
+"license": "MIT"
+},
+{
+"id": "factors-game",
+"name": "Factors",
+"cat": "Puzzle",
+"path": "g/factors-game/",
+"thumb": "thumbs/factors-game.webp",
+"src": "https://github.com/mnito/factors-game",
+"license": "MIT"
+},
+{
+"id": "sgt-fifteen",
+"name": "Fifteen",
+"cat": "Logic Puzzles",
+"path": "g/sgt-fifteen/",
+"thumb": "thumbs/sgt-fifteen.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "fight-game-with-js",
+"name": "Fighting Game",
+"cat": "Action",
+"path": "g/fight-game-with-js/",
+"thumb": "thumbs/fight-game-with-js.webp",
+"src": "https://github.com/Elchin-Novruzov/Fight-game-With-JS",
+"license": "Apache-2.0"
+},
+{
+"id": "sgt-filling",
+"name": "Filling",
+"cat": "Logic Puzzles",
+"path": "g/sgt-filling/",
+"thumb": "thumbs/sgt-filling.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-flip",
+"name": "Flip",
+"cat": "Logic Puzzles",
+"path": "g/sgt-flip/",
+"thumb": "thumbs/sgt-flip.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-flood",
+"name": "Flood",
+"cat": "Logic Puzzles",
+"path": "g/sgt-flood/",
+"thumb": "thumbs/sgt-flood.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "floppybird",
+"name": "Floppy Bird",
+"cat": "Arcade",
+"path": "floppybird/",
+"thumb": "thumbs/floppybird.webp",
+"src": "https://github.com/nebez/floppybird",
+"license": "Apache-2.0"
+},
+{
+"id": "hc-frogger",
+"name": "Frogger",
+"cat": "Arcade",
+"path": "g/hc-frogger/",
+"thumb": "thumbs/hc-frogger.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sgt-galaxies",
+"name": "Galaxies",
+"cat": "Logic Puzzles",
+"path": "g/sgt-galaxies/",
+"thumb": "thumbs/sgt-galaxies.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "gasteroids",
+"name": "Gasteroids",
+"cat": "Arcade",
+"path": "g/gasteroids/",
+"thumb": "thumbs/gasteroids.webp",
+"src": "https://github.com/DevTony101/gasteroids",
+"license": "MIT"
+},
+{
+"id": "javascript-gauntlet",
+"name": "Gauntlet-style Dungeon",
+"cat": "Action",
+"path": "g/javascript-gauntlet/",
+"thumb": "thumbs/javascript-gauntlet.webp",
+"src": "https://github.com/jakesgordon/javascript-gauntlet",
+"license": "MIT"
+},
+{
+"id": "dz-greedysnake",
+"name": "Greedy Snake",
+"cat": "Arcade",
+"path": "g/dz-greedysnake/",
+"thumb": "thumbs/dz-greedysnake.webp",
+"src": "https://github.com/dizuncainiao/dz-greedysnake",
+"license": "MIT"
+},
+{
+"id": "sgt-guess",
+"name": "Guess",
+"cat": "Logic Puzzles",
+"path": "g/sgt-guess/",
+"thumb": "thumbs/sgt-guess.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "guess-my-number",
+"name": "Guess My Number",
+"cat": "Puzzle",
+"path": "g/guess-my-number/",
+"thumb": "thumbs/guess-my-number.webp",
+"src": "https://github.com/catherineisonline/guess-my-number",
+"license": "MIT"
+},
+{
+"id": "guitar-bro",
+"name": "Guitar Bro",
+"cat": "Music",
+"path": "g/guitar-bro/",
+"thumb": "thumbs/guitar-bro.webp",
+"src": "https://github.com/makaroni4/guitar_bro",
+"license": "MIT"
+},
+{
+"id": "hc-hangman",
+"name": "Hangman",
+"cat": "Word & Typing",
+"path": "g/hc-hangman/",
+"thumb": "thumbs/hc-hangman.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "game-off-2013",
+"name": "Heal'em All",
+"cat": "Action",
+"path": "g/game-off-2013/",
+"thumb": "thumbs/game-off-2013.webp",
+"src": "https://github.com/krzysu/game-off-2013",
+"license": "GPL-3.0"
+},
+{
+"id": "html5-hearts",
+"name": "Hearts",
+"cat": "Board & Card",
+"path": "g/html5-hearts/",
+"thumb": "thumbs/html5-hearts.webp",
+"src": "https://github.com/yyjhao/html5-hearts",
+"license": "BSD-3-Clause"
+},
+{
+"id": "hexahedral",
+"name": "Hexahedral",
+"cat": "Puzzle",
+"path": "g/hexahedral/",
+"thumb": "thumbs/hexahedral.webp",
+"src": "https://github.com/mminer/hexahedral",
+"license": "MIT"
+},
+{
+"id": "hextris",
+"name": "Hextris",
+"cat": "Arcade",
+"path": "hextris/",
+"thumb": "thumbs/hextris.webp",
+"src": "https://github.com/Hextris/hextris",
+"license": "GPL-3.0"
+},
+{
+"id": "horse-racing-game-javascript",
+"name": "Horse Racing",
+"cat": "Board & Card",
+"path": "g/horse-racing-game-javascript/",
+"thumb": "thumbs/horse-racing-game-javascript.webp",
+"src": "https://github.com/fkitsantas/Horse-Racing-Game-JavaScript",
+"license": "GPL-3.0"
+},
+{
+"id": "hyperspace-garbage-collection",
+"name": "Hyperspace Garbage Collection",
+"cat": "Arcade",
+"path": "g/hyperspace-garbage-collection/",
+"thumb": "thumbs/hyperspace-garbage-collection.webp",
+"src": "https://github.com/razh/game-off-2013",
+"license": "MIT"
+},
+{
+"id": "sgt-inertia",
+"name": "Inertia",
+"cat": "Logic Puzzles",
+"path": "g/sgt-inertia/",
+"thumb": "thumbs/sgt-inertia.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "js13k-2020",
+"name": "Island Not Found",
+"cat": "Platformer",
+"path": "g/js13k-2020/",
+"thumb": "thumbs/js13k-2020.webp",
+"src": "https://github.com/SalvatorePreviti/js13k-2020",
+"license": "MIT"
+},
+{
+"id": "jigsaw-svelte",
+"name": "Jigsaw",
+"cat": "Puzzle",
+"path": "g/jigsaw-svelte/",
+"thumb": "thumbs/jigsaw-svelte.webp",
+"src": "https://github.com/lemmoor/jigsaw-svelte",
+"license": "MIT"
+},
+{
+"id": "jimao",
+"name": "Jimao FPS",
+"cat": "Shooter",
+"path": "g/jimao/",
+"thumb": "thumbs/jimao.webp",
+"src": "https://github.com/odin1024/jimao",
+"license": "MIT"
+},
+{
+"id": "sgt-keen",
+"name": "Keen",
+"cat": "Logic Puzzles",
+"path": "g/sgt-keen/",
+"thumb": "thumbs/sgt-keen.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "keysprint-typing-test",
+"name": "KeySprint Typing",
+"cat": "Word & Typing",
+"path": "g/keysprint-typing-test/",
+"thumb": "thumbs/keysprint-typing-test.webp",
+"src": "https://github.com/KeiferJoel/keysprint-typing-test",
+"license": "MIT"
+},
+{
+"id": "javascript-solitaire",
+"name": "Klondike Solitaire",
+"cat": "Board & Card",
+"path": "g/javascript-solitaire/",
+"thumb": "thumbs/javascript-solitaire.webp",
+"src": "https://github.com/milsaware/Javascript-Solitaire",
+"license": "GPL-3.0"
+},
+{
+"id": "sgt-lightup",
+"name": "Light Up",
+"cat": "Logic Puzzles",
+"path": "g/sgt-lightup/",
+"thumb": "thumbs/sgt-lightup.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-lights-out",
+"name": "Lights Out",
+"cat": "Puzzle",
+"path": "g/hc-lights-out/",
+"thumb": "thumbs/hc-lights-out.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "lil-square-of-eight",
+"name": "Lil Square of Eight",
+"cat": "Puzzle",
+"path": "g/lil-square-of-eight/",
+"thumb": "thumbs/lil-square-of-eight.webp",
+"src": "https://github.com/diteix/lil-square-of-eight",
+"license": "MIT"
+},
+{
+"id": "linkup",
+"name": "Link Up",
+"cat": "Puzzle",
+"path": "g/linkup/",
+"thumb": "thumbs/linkup.webp",
+"src": "https://github.com/gd4Ark/linkup",
+"license": "MIT"
+},
+{
+"id": "linkit",
+"name": "Linkit",
+"cat": "Puzzle",
+"path": "g/linkit/",
+"thumb": "thumbs/linkit.webp",
+"src": "https://github.com/remarkablegames/linkit",
+"license": "MIT"
+},
+{
+"id": "littlejsworld",
+"name": "Little JS World",
+"cat": "Action",
+"path": "g/littlejsworld/",
+"thumb": "thumbs/littlejsworld.webp",
+"src": "https://github.com/diguifi/littlejsworld",
+"license": "MIT"
+},
+{
+"id": "sgt-loopy",
+"name": "Loopy",
+"cat": "Logic Puzzles",
+"path": "g/sgt-loopy/",
+"thumb": "thumbs/sgt-loopy.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-magnets",
+"name": "Magnets",
+"cat": "Logic Puzzles",
+"path": "g/sgt-magnets/",
+"thumb": "thumbs/sgt-magnets.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-mahjong-solitaire",
+"name": "Mahjong Solitaire",
+"cat": "Board & Card",
+"path": "g/hc-mahjong-solitaire/",
+"thumb": "thumbs/hc-mahjong-solitaire.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sgt-map",
+"name": "Map",
+"cat": "Logic Puzzles",
+"path": "g/sgt-map/",
+"thumb": "thumbs/sgt-map.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-mastermind",
+"name": "Mastermind",
+"cat": "Puzzle",
+"path": "g/hc-mastermind/",
+"thumb": "thumbs/hc-mastermind.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "matching-pairs",
+"name": "Matching Pairs",
+"cat": "Puzzle",
+"path": "g/matching-pairs/",
+"thumb": "thumbs/matching-pairs.webp",
+"src": "https://github.com/gamedolphin/matching-pairs",
+"license": "MIT"
+},
+{
+"id": "material-snake",
+"name": "Material Snake",
+"cat": "Arcade",
+"path": "g/material-snake/",
+"thumb": "thumbs/material-snake.webp",
+"src": "https://github.com/scriptex/material-snake",
+"license": "MIT"
+},
+{
+"id": "maze-winner",
+"name": "Maze Winner",
+"cat": "Puzzle",
+"path": "g/maze-winner/",
+"thumb": "thumbs/maze-winner.webp",
+"src": "https://github.com/colliecoder/maze-winner",
+"license": "MIT"
+},
+{
+"id": "juego-memorama-js-html5",
+"name": "Memorama",
+"cat": "Puzzle",
+"path": "g/juego-memorama-js-html5/",
+"thumb": "thumbs/juego-memorama-js-html5.webp",
+"src": "https://github.com/parzibyte/juego-memorama-js-html5",
+"license": "MIT"
+},
+{
+"id": "hc-memory-card",
+"name": "Memory Card",
+"cat": "Puzzle",
+"path": "g/hc-memory-card/",
+"thumb": "thumbs/hc-memory-card.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sgt-mines",
+"name": "Mines",
+"cat": "Logic Puzzles",
+"path": "g/sgt-mines/",
+"thumb": "thumbs/sgt-mines.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-minesweeper",
+"name": "Minesweeper",
+"cat": "Puzzle",
+"path": "g/hc-minesweeper/",
+"thumb": "thumbs/hc-minesweeper.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "minesweeper",
+"name": "Minesweeper (WebWorker)",
+"cat": "Puzzle",
+"path": "g/minesweeper/",
+"thumb": "thumbs/minesweeper.webp",
+"src": "https://github.com/michaelbutler/minesweeper",
+"license": "GPL-3.0"
+},
+{
+"id": "missile-game",
+"name": "Missile Game",
+"cat": "Arcade",
+"path": "g/missile-game/",
+"thumb": "thumbs/missile-game.webp",
+"src": "https://github.com/bwhmather/missile-game",
+"license": "AGPL-3.0"
+},
+{
+"id": "solitaire",
+"name": "Molek Solitaire",
+"cat": "Board & Card",
+"path": "g/solitaire/",
+"thumb": "thumbs/solitaire.webp",
+"src": "https://github.com/iwilare/solitaire",
+"license": "MIT"
+},
+{
+"id": "monsterio",
+"name": "Monsterio",
+"cat": "Action",
+"path": "g/monsterio/",
+"thumb": "thumbs/monsterio.webp",
+"src": "https://github.com/rakeshid03/Monsterio",
+"license": "MIT"
+},
+{
+"id": "sgt-mosaic",
+"name": "Mosaic",
+"cat": "Logic Puzzles",
+"path": "g/sgt-mosaic/",
+"thumb": "thumbs/sgt-mosaic.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "need-for-js",
+"name": "Need for JS",
+"cat": "Racing",
+"path": "g/need-for-js/",
+"thumb": "thumbs/need-for-js.webp",
+"src": "https://github.com/tinawebdev/need-for-js",
+"license": "MIT"
+},
+{
+"id": "neon-mayhem",
+"name": "Neon Mayhem",
+"cat": "Action",
+"path": "g/neon-mayhem/",
+"thumb": "thumbs/neon-mayhem.webp",
+"src": "https://github.com/pranshuparmar/neon-mayhem",
+"license": "Apache-2.0"
+},
+{
+"id": "neon-siege",
+"name": "Neon Siege",
+"cat": "Shooter",
+"path": "g/neon-siege/",
+"thumb": "thumbs/neon-siege.webp",
+"src": "https://github.com/123a-lhw/neon-siege",
+"license": "MIT"
+},
+{
+"id": "sgt-net",
+"name": "Net",
+"cat": "Logic Puzzles",
+"path": "g/sgt-net/",
+"thumb": "thumbs/sgt-net.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-netslide",
+"name": "Netslide",
+"cat": "Logic Puzzles",
+"path": "g/sgt-netslide/",
+"thumb": "thumbs/sgt-netslide.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "ngx-snake",
+"name": "NGX Snake",
+"cat": "Arcade",
+"path": "g/ngx-snake/",
+"thumb": "thumbs/ngx-snake.webp",
+"src": "https://github.com/SamirHodzic/ngx-snake",
+"license": "MIT"
+},
+{
+"id": "hc-nonogram",
+"name": "Nonogram",
+"cat": "Puzzle",
+"path": "g/hc-nonogram/",
+"thumb": "thumbs/hc-nonogram.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "nova-lancer",
+"name": "Nova Lancer",
+"cat": "Shooter",
+"path": "g/nova-lancer/",
+"thumb": "thumbs/nova-lancer.webp",
+"src": "https://github.com/tanuu5/nova-lancer",
+"license": "MIT"
+},
+{
+"id": "ns-shaft",
+"name": "NS-Shaft",
+"cat": "Arcade",
+"path": "g/ns-shaft/",
+"thumb": "thumbs/ns-shaft.webp",
+"src": "https://github.com/iPel/NS-SHAFT",
+"license": "Apache-2.0"
+},
+{
+"id": "omok",
+"name": "Omok (Gomoku)",
+"cat": "Board & Card",
+"path": "g/omok/",
+"thumb": "thumbs/omok.webp",
+"src": "https://github.com/clucle/omok",
+"license": "MIT"
+},
+{
+"id": "operation-ironhold",
+"name": "Operation Ironhold",
+"cat": "Shooter",
+"path": "g/operation-ironhold/",
+"thumb": "thumbs/operation-ironhold.webp",
+"src": "https://github.com/StarKnightt/operation-ironhold",
+"license": "MIT"
+},
+{
+"id": "orbium",
+"name": "Orbium",
+"cat": "Puzzle",
+"path": "g/orbium/",
+"thumb": "thumbs/orbium.webp",
+"src": "https://github.com/bni/orbium",
+"license": "GPL-2.0"
+},
+{
+"id": "racer",
+"name": "Outrun Racer",
+"cat": "Racing",
+"path": "g/racer/v4.final.html",
+"thumb": "thumbs/racer.webp",
+"src": "https://github.com/jakesgordon/javascript-racer",
+"license": "MIT"
+},
+{
+"id": "pacman",
+"name": "Pac-Man",
+"cat": "Arcade",
+"path": "pacman/",
+"thumb": "thumbs/pacman.webp",
+"src": "https://github.com/mumuy/pacman",
+"license": "MIT"
+},
+{
+"id": "paint-run",
+"name": "Paint Run",
+"cat": "Arcade",
+"path": "g/paint-run/",
+"thumb": "thumbs/paint-run.webp",
+"src": "https://github.com/ahl389/paint-run2",
+"license": "MIT"
+},
+{
+"id": "sgt-palisade",
+"name": "Palisade",
+"cat": "Logic Puzzles",
+"path": "g/sgt-palisade/",
+"thumb": "thumbs/sgt-palisade.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "parity",
+"name": "Parity",
+"cat": "Puzzle",
+"path": "g/parity/",
+"thumb": "thumbs/parity.webp",
+"src": "https://github.com/abejfehr/parity",
+"license": "MIT"
+},
+{
+"id": "particle-clicker",
+"name": "Particle Clicker",
+"cat": "Idle & Clicker",
+"path": "g/particle-clicker/",
+"thumb": "thumbs/particle-clicker.webp",
+"src": "https://github.com/particle-clicker/particle-clicker",
+"license": "MIT"
+},
+{
+"id": "pathfinding-race",
+"name": "Pathfinding Race",
+"cat": "Puzzle",
+"path": "g/pathfinding-race/",
+"thumb": "thumbs/pathfinding-race.webp",
+"src": "https://github.com/vik-ma/pathfinding-race",
+"license": "MIT"
+},
+{
+"id": "patricks-hyperbox",
+"name": "Patrick's Hyperbox",
+"cat": "Puzzle",
+"path": "g/patricks-hyperbox/",
+"thumb": "thumbs/patricks-hyperbox.webp",
+"src": "https://github.com/kevinychen/patricks-hyperbox",
+"license": "MIT"
+},
+{
+"id": "sgt-pattern",
+"name": "Pattern",
+"cat": "Logic Puzzles",
+"path": "g/sgt-pattern/",
+"thumb": "thumbs/sgt-pattern.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-pearl",
+"name": "Pearl",
+"cat": "Logic Puzzles",
+"path": "g/sgt-pearl/",
+"thumb": "thumbs/sgt-pearl.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-pegs",
+"name": "Pegs",
+"cat": "Logic Puzzles",
+"path": "g/sgt-pegs/",
+"thumb": "thumbs/sgt-pegs.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "phaser-pong",
+"name": "Phaser Pong",
+"cat": "Arcade",
+"path": "g/phaser-pong/",
+"thumb": "thumbs/phaser-pong.webp",
+"src": "https://github.com/gnuwilliam/phaser-pong",
+"license": "MIT"
+},
+{
+"id": "javascript-piano",
+"name": "Piano",
+"cat": "Music",
+"path": "g/javascript-piano/",
+"thumb": "thumbs/javascript-piano.webp",
+"src": "https://github.com/mrcoles/javascript-piano",
+"license": "MIT"
+},
+{
+"id": "pig-game",
+"name": "Pig Dice",
+"cat": "Board & Card",
+"path": "g/pig-game/",
+"thumb": "thumbs/pig-game.webp",
+"src": "https://github.com/gouri-panda/Pig-game",
+"license": "MIT"
+},
+{
+"id": "hc-ping-pong",
+"name": "Ping Pong",
+"cat": "Arcade",
+"path": "g/hc-ping-pong/",
+"thumb": "thumbs/hc-ping-pong.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "pixel-leap",
+"name": "Pixel Leap",
+"cat": "Arcade",
+"path": "g/pixel-leap/",
+"thumb": "thumbs/pixel-leap.webp",
+"src": "https://github.com/chenjunquan798/pixel-leap",
+"license": "MIT"
+},
+{
+"id": "pixelrpgrun",
+"name": "Pixel RPG Run",
+"cat": "Arcade",
+"path": "g/pixelrpgrun/",
+"thumb": "thumbs/pixelrpgrun.webp",
+"src": "https://github.com/imshota1009/PixelRPGRun",
+"license": "Apache-2.0"
+},
+{
+"id": "plinksy",
+"name": "Plinksy",
+"cat": "Board & Card",
+"path": "g/plinksy/",
+"thumb": "thumbs/plinksy.webp",
+"src": "https://github.com/Saganaki22/Plinksy",
+"license": "Apache-2.0"
+},
+{
+"id": "hc-poker",
+"name": "Poker",
+"cat": "Board & Card",
+"path": "g/hc-poker/",
+"thumb": "thumbs/hc-poker.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "pong",
+"name": "Pong",
+"cat": "Arcade",
+"path": "pong/",
+"thumb": "thumbs/pong.webp",
+"src": "https://github.com/jakesgordon/javascript-pong",
+"license": "MIT"
+},
+{
+"id": "pong-almost-from-scratch",
+"name": "Pong Almost From Scratch",
+"cat": "Arcade",
+"path": "g/pong-almost-from-scratch/",
+"thumb": "thumbs/pong-almost-from-scratch.webp",
+"src": "https://github.com/luxedo/pong-almost-from-scratch",
+"license": "GPL-3.0"
+},
+{
+"id": "prospector",
+"name": "Prospector",
+"cat": "Puzzle",
+"path": "g/prospector/",
+"thumb": "thumbs/prospector.webp",
+"src": "https://github.com/olsen232/prospector",
+"license": "MIT"
+},
+{
+"id": "puzzle-numbers",
+"name": "Puzzle Numbers",
+"cat": "Puzzle",
+"path": "g/puzzle-numbers/",
+"thumb": "thumbs/puzzle-numbers.webp",
+"src": "https://github.com/bocaletto-luca/Puzzle-Numbers",
+"license": "GPL-3.0"
+},
+{
+"id": "hc-quiz",
+"name": "Quiz",
+"cat": "Word & Typing",
+"path": "g/hc-quiz/",
+"thumb": "thumbs/hc-quiz.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "game-off-2012",
+"name": "Raging Gardens",
+"cat": "Action",
+"path": "g/game-off-2012/",
+"thumb": "thumbs/game-off-2012.webp",
+"src": "https://github.com/petarov/game-off-2012",
+"license": "MIT"
+},
+{
+"id": "rail-runner",
+"name": "Rail Runner",
+"cat": "Arcade",
+"path": "g/rail-runner/",
+"thumb": "thumbs/rail-runner.webp",
+"src": "https://github.com/Gubao-tian/rail-runner",
+"license": "MIT"
+},
+{
+"id": "sgt-range",
+"name": "Range",
+"cat": "Logic Puzzles",
+"path": "g/sgt-range/",
+"thumb": "thumbs/sgt-range.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "rapid-dominance",
+"name": "Rapid Dominance",
+"cat": "Strategy",
+"path": "g/rapid-dominance/",
+"thumb": "thumbs/rapid-dominance.webp",
+"src": "https://github.com/wenta/rapid-dominance",
+"license": "Apache-2.0"
+},
+{
+"id": "sgt-rect",
+"name": "Rectangles",
+"cat": "Logic Puzzles",
+"path": "g/sgt-rect/",
+"thumb": "thumbs/sgt-rect.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-reversi",
+"name": "Reversi",
+"cat": "Board & Card",
+"path": "g/hc-reversi/",
+"thumb": "thumbs/hc-reversi.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "color-guess-game",
+"name": "RGB Color Guess",
+"cat": "Puzzle",
+"path": "g/color-guess-game/",
+"thumb": "thumbs/color-guess-game.webp",
+"src": "https://github.com/NikhilNamal17/color-guess-game",
+"license": "MIT"
+},
+{
+"id": "river-raid-2k",
+"name": "River Raid 2K",
+"cat": "Arcade",
+"path": "g/river-raid-2k/",
+"thumb": "thumbs/river-raid-2k.webp",
+"src": "https://github.com/joaoneto/river-raid-2k",
+"license": "MIT"
+},
+{
+"id": "hc-rock-paper-scissors",
+"name": "Rock Paper Scissors",
+"cat": "Board & Card",
+"path": "g/hc-rock-paper-scissors/",
+"thumb": "thumbs/hc-rock-paper-scissors.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "javascript-rock-paper-scissors",
+"name": "Rock Paper Scissors (Milsaware)",
+"cat": "Board & Card",
+"path": "g/javascript-rock-paper-scissors/",
+"thumb": "thumbs/javascript-rock-paper-scissors.webp",
+"src": "https://github.com/milsaware/javascript-rock-paper-scissors",
+"license": "GPL-3.0"
+},
+{
+"id": "rock-paper-scissors",
+"name": "Rock Paper Scissors Duel",
+"cat": "Board & Card",
+"path": "g/rock-paper-scissors/",
+"thumb": "thumbs/rock-paper-scissors.webp",
+"src": "https://github.com/RANJITHROSAN17/rock-paper-scissors",
+"license": "MIT"
+},
+{
+"id": "rocket-game",
+"name": "Rocket",
+"cat": "Arcade",
+"path": "g/rocket-game/",
+"thumb": "thumbs/rocket-game.webp",
+"src": "https://github.com/abhineetraj1/rocket-game",
+"license": "MIT"
+},
+{
+"id": "javascript-roulette",
+"name": "Roulette",
+"cat": "Board & Card",
+"path": "g/javascript-roulette/",
+"thumb": "thumbs/javascript-roulette.webp",
+"src": "https://github.com/milsaware/javascript-roulette",
+"license": "GPL-3.0"
+},
+{
+"id": "sgt-samegame",
+"name": "Same Game",
+"cat": "Logic Puzzles",
+"path": "g/sgt-samegame/",
+"thumb": "thumbs/sgt-samegame.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "save-the-forest",
+"name": "Save the Forest",
+"cat": "Arcade",
+"path": "g/save-the-forest/",
+"thumb": "thumbs/save-the-forest.webp",
+"src": "https://github.com/softvar/save-the-forest",
+"license": "MIT"
+},
+{
+"id": "seriesoftubes",
+"name": "Series of Tubes",
+"cat": "Puzzle",
+"path": "g/seriesoftubes/",
+"thumb": "thumbs/seriesoftubes.webp",
+"src": "https://github.com/fjaeckel/seriesoftubes",
+"license": "MIT"
+},
+{
+"id": "hc-shape-clicker",
+"name": "Shape Clicker",
+"cat": "Arcade",
+"path": "g/hc-shape-clicker/",
+"thumb": "thumbs/hc-shape-clicker.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "shape",
+"name": "Shape Experiment",
+"cat": "Puzzle",
+"path": "g/shape/",
+"thumb": "thumbs/shape.webp",
+"src": "https://github.com/binarymax/shape",
+"license": "MIT"
+},
+{
+"id": "shooter",
+"name": "Shooter",
+"cat": "Shooter",
+"path": "g/shooter/",
+"thumb": "thumbs/shooter.webp",
+"src": "https://github.com/liyasthomas/shooter",
+"license": "MIT"
+},
+{
+"id": "shutter-asylum",
+"name": "Shutter Asylum",
+"cat": "Shooter",
+"path": "g/shutter-asylum/",
+"thumb": "thumbs/shutter-asylum.webp",
+"src": "https://github.com/tulustul/shutter-asylum",
+"license": "MIT"
+},
+{
+"id": "sgt-signpost",
+"name": "Signpost",
+"cat": "Logic Puzzles",
+"path": "g/sgt-signpost/",
+"thumb": "thumbs/sgt-signpost.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-simon-says",
+"name": "Simon Says",
+"cat": "Puzzle",
+"path": "g/hc-simon-says/",
+"thumb": "thumbs/hc-simon-says.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sgt-singles",
+"name": "Singles",
+"cat": "Logic Puzzles",
+"path": "g/sgt-singles/",
+"thumb": "thumbs/sgt-singles.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-sixteen",
+"name": "Sixteen",
+"cat": "Logic Puzzles",
+"path": "g/sgt-sixteen/",
+"thumb": "thumbs/sgt-sixteen.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "skull-ocean",
+"name": "Skull Ocean",
+"cat": "Arcade",
+"path": "g/skull-ocean/",
+"thumb": "thumbs/skull-ocean.webp",
+"src": "https://github.com/Platane/skull-ocean",
+"license": "MIT"
+},
+{
+"id": "sgt-slant",
+"name": "Slant",
+"cat": "Logic Puzzles",
+"path": "g/sgt-slant/",
+"thumb": "thumbs/sgt-slant.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "hc-sliding-puzzle",
+"name": "Sliding Puzzle",
+"cat": "Puzzle",
+"path": "g/hc-sliding-puzzle/",
+"thumb": "thumbs/hc-sliding-puzzle.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "slotjs",
+"name": "Slot Machine",
+"cat": "Board & Card",
+"path": "g/slotjs/",
+"thumb": "thumbs/slotjs.webp",
+"src": "https://github.com/Danziger/slotjs",
+"license": "MIT"
+},
+{
+"id": "hc-snake",
+"name": "Snake",
+"cat": "Arcade",
+"path": "g/hc-snake/",
+"thumb": "thumbs/hc-snake.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "snake-game",
+"name": "Snake (Felipe)",
+"cat": "Arcade",
+"path": "g/snake-game/",
+"thumb": "thumbs/snake-game.webp",
+"src": "https://github.com/FelipePDS/snake-game",
+"license": "MIT"
+},
+{
+"id": "snake-game-2d",
+"name": "Snake 2D",
+"cat": "Arcade",
+"path": "g/snake-game-2d/",
+"thumb": "thumbs/snake-game-2d.webp",
+"src": "https://github.com/JefersonLucas/snake-game-2D",
+"license": "MIT"
+},
+{
+"id": "snake-io",
+"name": "Snake.io",
+"cat": "Arcade",
+"path": "g/snake-io/",
+"thumb": "thumbs/snake-io.webp",
+"src": "https://github.com/bibhuticoder/snake.io",
+"license": "MIT"
+},
+{
+"id": "hc-solitaire",
+"name": "Solitaire",
+"cat": "Board & Card",
+"path": "g/hc-solitaire/",
+"thumb": "thumbs/hc-solitaire.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sgt-solo",
+"name": "Solo",
+"cat": "Logic Puzzles",
+"path": "g/sgt-solo/",
+"thumb": "thumbs/sgt-solo.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "spacehuggers",
+"name": "Space Huggers",
+"cat": "Action",
+"path": "g/spacehuggers/",
+"thumb": "thumbs/spacehuggers.webp",
+"src": "https://github.com/KilledByAPixel/SpaceHuggers",
+"license": "GPL-3.0"
+},
+{
+"id": "spaceinvaders",
+"name": "Space Invader",
+"cat": "Shooter",
+"path": "g/spaceinvaders/",
+"thumb": "thumbs/spaceinvaders.webp",
+"src": "https://github.com/StrykerKKD/SpaceInvaders",
+"license": "MIT"
+},
+{
+"id": "hc-space-invaders",
+"name": "Space Invaders",
+"cat": "Shooter",
+"path": "g/hc-space-invaders/",
+"thumb": "thumbs/hc-space-invaders.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "js-space-invaders",
+"name": "Space Invaders ES6",
+"cat": "Shooter",
+"path": "g/js-space-invaders/",
+"thumb": "thumbs/js-space-invaders.webp",
+"src": "https://github.com/MatthewPageUK/js-space-invaders",
+"license": "GPL-3.0"
+},
+{
+"id": "spacewar-almost-from-scratch",
+"name": "Spacewar!",
+"cat": "Arcade",
+"path": "g/spacewar-almost-from-scratch/",
+"thumb": "thumbs/spacewar-almost-from-scratch.webp",
+"src": "https://github.com/luxedo/spacewar-almost-from-scratch",
+"license": "GPL-3.0"
+},
+{
+"id": "spike-sprint",
+"name": "Spike Sprint",
+"cat": "Arcade",
+"path": "g/spike-sprint/",
+"thumb": "thumbs/spike-sprint.webp",
+"src": "https://github.com/shifulegend/spike-sprint",
+"license": "MIT"
+},
+{
+"id": "spooky-portal",
+"name": "Spooky Portal",
+"cat": "Action",
+"path": "g/spooky-portal/",
+"thumb": "thumbs/spooky-portal.webp",
+"src": "https://github.com/DMS-Menula/spooky-portal",
+"license": "MIT"
+},
+{
+"id": "stacks",
+"name": "Stacks",
+"cat": "Puzzle",
+"path": "g/stacks/",
+"thumb": "thumbs/stacks.webp",
+"src": "https://github.com/stackshub/stacks",
+"license": "MIT"
+},
+{
+"id": "stairway-to-the-moon",
+"name": "Stairway to the Moon",
+"cat": "Puzzle",
+"path": "g/stairway-to-the-moon/",
+"thumb": "thumbs/stairway-to-the-moon.webp",
+"src": "https://github.com/KhaledSakr/stairway-to-the-moon",
+"license": "MIT"
+},
+{
+"id": "star-battle",
+"name": "Star Battle",
+"cat": "Shooter",
+"path": "g/star-battle/",
+"thumb": "thumbs/star-battle.webp",
+"src": "https://github.com/gd4Ark/star-battle",
+"license": "MIT"
+},
+{
+"id": "star-crasher",
+"name": "Star Crasher",
+"cat": "Shooter",
+"path": "g/star-crasher/",
+"thumb": "thumbs/star-crasher.webp",
+"src": "https://github.com/deathraygames/star-crasher",
+"license": "MIT"
+},
+{
+"id": "star-race",
+"name": "Star Race",
+"cat": "Arcade",
+"path": "g/star-race/",
+"thumb": "thumbs/star-race.webp",
+"src": "https://github.com/fariasmateuss/star-race",
+"license": "MIT"
+},
+{
+"id": "stolen-sword",
+"name": "Stolen Sword",
+"cat": "Action",
+"path": "g/stolen-sword/",
+"thumb": "thumbs/stolen-sword.webp",
+"src": "https://github.com/chiaogu/stolen-sword",
+"license": "MIT"
+},
+{
+"id": "strider",
+"name": "Strider",
+"cat": "Action",
+"path": "g/strider/",
+"thumb": "thumbs/strider.webp",
+"src": "https://github.com/kenamick/strider",
+"license": "MIT"
+},
+{
+"id": "hc-sudoku",
+"name": "Sudoku",
+"cat": "Puzzle",
+"path": "g/hc-sudoku/",
+"thumb": "thumbs/hc-sudoku.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "sudoku",
+"name": "Sudoku Pro",
+"cat": "Puzzle",
+"path": "g/sudoku/",
+"thumb": "thumbs/sudoku.webp",
+"src": "https://github.com/bocaletto-luca/Sudoku",
+"license": "GPL-3.0"
+},
+{
+"id": "suit-game",
+"name": "Suit",
+"cat": "Board & Card",
+"path": "g/suit-game/",
+"thumb": "thumbs/suit-game.webp",
+"src": "https://github.com/wiklapandu/suit-game",
+"license": "BSD-3-Clause"
+},
+{
+"id": "supercold",
+"name": "Supercold",
+"cat": "Shooter",
+"path": "g/supercold/",
+"thumb": "thumbs/supercold.webp",
+"src": "https://github.com/import-this/supercold",
+"license": "BSD-3-Clause"
+},
+{
+"id": "swap",
+"name": "Swap",
+"cat": "Puzzle",
+"path": "g/swap/",
+"thumb": "thumbs/swap.webp",
+"src": "https://github.com/nmoroze/swap",
+"license": "CC-BY-SA-4.0"
+},
+{
+"id": "taptaptap",
+"name": "Tap Tap Tap",
+"cat": "Arcade",
+"path": "g/taptaptap/",
+"thumb": "thumbs/taptaptap.webp",
+"src": "https://github.com/MahdiF/taptaptap",
+"license": "MIT"
+},
+{
+"id": "js-teen-patti",
+"name": "Teen Patti",
+"cat": "Board & Card",
+"path": "g/js-teen-patti/",
+"thumb": "thumbs/js-teen-patti.webp",
+"src": "https://github.com/paraspathak/JS_Teen_Patti",
+"license": "GPL-3.0"
+},
+{
+"id": "sgt-tents",
+"name": "Tents",
+"cat": "Logic Puzzles",
+"path": "g/sgt-tents/",
+"thumb": "thumbs/sgt-tents.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "tetris",
+"name": "Tetris",
+"cat": "Arcade",
+"path": "tetris/",
+"thumb": "thumbs/tetris.webp",
+"src": "https://github.com/jakesgordon/javascript-tetris",
+"license": "MIT"
+},
+{
+"id": "the-last-pawn",
+"name": "The Last Pawn",
+"cat": "Board & Card",
+"path": "g/the-last-pawn/",
+"thumb": "thumbs/the-last-pawn.webp",
+"src": "https://github.com/gbrln/the-last-pawn",
+"license": "MIT"
+},
+{
+"id": "the-melon-man",
+"name": "The Melon Man",
+"cat": "Arcade",
+"path": "g/the-melon-man/",
+"thumb": "thumbs/the-melon-man.webp",
+"src": "https://github.com/who-is-apo/The-Melon-Man",
+"license": "MIT"
+},
+{
+"id": "the-qubit-factory",
+"name": "The Qubit Factory",
+"cat": "Puzzle",
+"path": "g/the-qubit-factory/",
+"thumb": "thumbs/the-qubit-factory.webp",
+"src": "https://github.com/awslabs/the-qubit-factory",
+"license": "Apache-2.0"
+},
+{
+"id": "hc-tic-tac-toe",
+"name": "Tic Tac Toe",
+"cat": "Board & Card",
+"path": "g/hc-tic-tac-toe/",
+"thumb": "thumbs/hc-tic-tac-toe.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "tictactoe",
+"name": "Tic Tac Toe Retro",
+"cat": "Board & Card",
+"path": "g/tictactoe/",
+"thumb": "thumbs/tictactoe.webp",
+"src": "https://github.com/Shivam010/TicTacToe",
+"license": "MIT"
+},
+{
+"id": "javascript-tic-tac-toe-project",
+"name": "Tic-Tac-Toe AI",
+"cat": "Board & Card",
+"path": "g/javascript-tic-tac-toe-project/",
+"thumb": "thumbs/javascript-tic-tac-toe-project.webp",
+"src": "https://github.com/tanhongit/JavaScript-Tic-Tac-Toe-Project",
+"license": "MIT"
+},
+{
+"id": "hc-tilting-maze",
+"name": "Tilting Maze",
+"cat": "Puzzle",
+"path": "g/hc-tilting-maze/",
+"thumb": "thumbs/hc-tilting-maze.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "tinydefence2",
+"name": "Tiny Defence 2",
+"cat": "Strategy",
+"path": "g/tinydefence2/",
+"thumb": "thumbs/tinydefence2.webp",
+"src": "https://github.com/Milchreis/tinydefence2",
+"license": "GPL-3.0"
+},
+{
+"id": "javascript-tiny-platformer",
+"name": "Tiny Platformer",
+"cat": "Platformer",
+"path": "g/javascript-tiny-platformer/",
+"thumb": "thumbs/javascript-tiny-platformer.webp",
+"src": "https://github.com/jakesgordon/javascript-tiny-platformer",
+"license": "MIT"
+},
+{
+"id": "hc-tower-blocks",
+"name": "Tower Blocks",
+"cat": "Arcade",
+"path": "g/hc-tower-blocks/",
+"thumb": "thumbs/hc-tower-blocks.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "tower",
+"name": "Tower Builder",
+"cat": "Arcade",
+"path": "g/tower/",
+"thumb": "thumbs/tower.webp",
+"src": "https://github.com/iamkun/tower_game",
+"license": "MIT"
+},
+{
+"id": "tower-defense-js",
+"name": "Tower Defense JS",
+"cat": "Strategy",
+"path": "g/tower-defense-js/",
+"thumb": "thumbs/tower-defense-js.webp",
+"src": "https://github.com/noiron/tower-defense-js",
+"license": "MIT"
+},
+{
+"id": "javascript-tower-platformer",
+"name": "Tower Platformer",
+"cat": "Platformer",
+"path": "g/javascript-tower-platformer/",
+"thumb": "thumbs/javascript-tower-platformer.webp",
+"src": "https://github.com/jakesgordon/javascript-tower-platformer",
+"license": "MIT"
+},
+{
+"id": "sgt-towers",
+"name": "Towers",
+"cat": "Logic Puzzles",
+"path": "g/sgt-towers/",
+"thumb": "thumbs/sgt-towers.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-tracks",
+"name": "Tracks",
+"cat": "Logic Puzzles",
+"path": "g/sgt-tracks/",
+"thumb": "thumbs/sgt-tracks.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-twiddle",
+"name": "Twiddle",
+"cat": "Logic Puzzles",
+"path": "g/sgt-twiddle/",
+"thumb": "thumbs/sgt-twiddle.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "twisty-polyhedra",
+"name": "Twisty Polyhedra",
+"cat": "Puzzle",
+"path": "g/twisty-polyhedra/",
+"thumb": "thumbs/twisty-polyhedra.webp",
+"src": "https://github.com/aditya-r-m/twisty-polyhedra",
+"license": "GPL-3.0"
+},
+{
+"id": "hc-type-number-guessing",
+"name": "Type Number Guessing",
+"cat": "Puzzle",
+"path": "g/hc-type-number-guessing/",
+"thumb": "thumbs/hc-type-number-guessing.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "type-test-html-css-js",
+"name": "Type Test",
+"cat": "Word & Typing",
+"path": "g/type-test-html-css-js/",
+"thumb": "thumbs/type-test-html-css-js.webp",
+"src": "https://github.com/CodingWithEnjoy/Type-Test-HTML-CSS-JS",
+"license": "MIT"
+},
+{
+"id": "hc-typing",
+"name": "Typing",
+"cat": "Word & Typing",
+"path": "g/hc-typing/",
+"thumb": "thumbs/hc-typing.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "hc-typing-2",
+"name": "Typing 2",
+"cat": "Word & Typing",
+"path": "g/hc-typing-2/",
+"thumb": "thumbs/hc-typing-2.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "clickerultimate-github-io",
+"name": "Ultimate Clicker",
+"cat": "Idle & Clicker",
+"path": "g/clickerultimate-github-io/",
+"thumb": "thumbs/clickerultimate-github-io.webp",
+"src": "https://github.com/clickerultimate/clickerultimate.github.io",
+"license": "GPL-3.0"
+},
+{
+"id": "sgt-undead",
+"name": "Undead",
+"cat": "Logic Puzzles",
+"path": "g/sgt-undead/",
+"thumb": "thumbs/sgt-undead.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "underrun",
+"name": "Underrun",
+"cat": "Shooter",
+"path": "g/underrun/index-debug.html",
+"thumb": "thumbs/underrun.webp",
+"src": "https://github.com/phoboslab/underrun",
+"license": "MIT"
+},
+{
+"id": "sgt-unequal",
+"name": "Unequal",
+"cat": "Logic Puzzles",
+"path": "g/sgt-unequal/",
+"thumb": "thumbs/sgt-unequal.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-unruly",
+"name": "Unruly",
+"cat": "Logic Puzzles",
+"path": "g/sgt-unruly/",
+"thumb": "thumbs/sgt-unruly.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "sgt-untangle",
+"name": "Untangle",
+"cat": "Logic Puzzles",
+"path": "g/sgt-untangle/",
+"thumb": "thumbs/sgt-untangle.webp",
+"src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "wallbrawl",
+"name": "Wall Brawl",
+"cat": "Action",
+"path": "g/wallbrawl/",
+"thumb": "thumbs/wallbrawl.webp",
+"src": "https://github.com/giorgosn/wallbrawl",
+"license": "MIT"
+},
+{
+"id": "wall-go",
+"name": "Wall Go",
+"cat": "Board & Card",
+"path": "g/wall-go/",
+"thumb": "thumbs/wall-go.webp",
+"src": "https://github.com/schaoss/wall-go",
+"license": "MIT"
+},
+{
+"id": "hc-word-guess",
+"name": "Word Guess",
+"cat": "Word & Typing",
+"path": "g/hc-word-guess/",
+"thumb": "thumbs/hc-word-guess.webp",
+"src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "wordled",
+"name": "Wordled",
+"cat": "Word & Typing",
+"path": "g/wordled/",
+"thumb": "thumbs/wordled.webp",
+"src": "https://github.com/milsaware/wordled",
+"license": "GPL-3.0"
+},
+{
+"id": "xonix-js",
+"name": "Xonix",
+"cat": "Arcade",
+"path": "g/xonix-js/",
+"thumb": "thumbs/xonix-js.webp",
+"src": "https://github.com/michelebucelli/xonix-js",
+"license": "MIT"
+},
+{
+"id": "xor",
+"name": "XOR Logic",
+"cat": "Puzzle",
+"path": "g/xor/",
+"thumb": "thumbs/xor.webp",
+"src": "https://github.com/import-this/xor",
+"license": "BSD-3-Clause"
+},
+{
+"id": "yet-another-idle-rpg",
+"name": "Yet Another Idle RPG",
+"cat": "Idle & Clicker",
+"path": "g/yet-another-idle-rpg/",
+"thumb": "thumbs/yet-another-idle-rpg.webp",
+"src": "https://github.com/miktaew/yet-another-idle-rpg",
+"license": "MIT"
+}
+]
