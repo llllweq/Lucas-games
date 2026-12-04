@@ -1,0 +1,11 @@
+CACHE MANIFEST
+# v1.05
+CACHE:
+index.html
+engine.js
+game.js
+images/sprites.png
+base.css
+
+NETWORK:
+*

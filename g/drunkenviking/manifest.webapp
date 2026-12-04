@@ -1,0 +1,17 @@
+{
+  "name": "Drunken Viking",
+  "description": "Top-down puzzle game, retrace your drunken rampage from the night before",
+  "launch_path": "/DrunkenViking/index.html",
+  "installs_allowed_from": ["http://cxong.github.io/DrunkenViking/"],
+  "icons": {
+    "128": "/DrunkenViking/images/icon-128.png",
+    "336": "/DrunkenViking/images/icon-circle-336.png"
+  },
+  "developer": {
+    "name": "congusbongus",
+    "url": "http://cxong.github.io"
+  },
+  "default_locale": "en",
+  "type": "web",
+  "version": "1.1"
+}

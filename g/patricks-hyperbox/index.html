@@ -1,0 +1,180 @@
+<html>
+
+<head>
+    <title>Patrick's Hyperbox</title>
+    <meta charset="UTF-8">
+    <meta name="Description" content="Patrick's Parabox in hyperbolic space">
+    <style>
+        .canvas-holder {
+            position: relative;
+            border: 1px solid black;
+            width: 1200px;
+            height: 800px;
+        }
+
+        .level-select {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        #current-level {
+            width: 250px;
+            height: 70px;
+            font-size: 60px;
+        }
+
+        #level-list {
+            position: absolute;
+            display: none;
+        }
+
+        #level-list * {
+            font-size: 32px;
+        }
+
+        .level-select:hover #level-list {
+            display: block;
+        }
+
+        .key {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            font-size: 60px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="canvas-holder">
+        <canvas id="canvas"></canvas>
+        <div class="level-select">
+            <input id="current-level" type="button" value="" onclick="initializeLevel(level);" />
+            <div id="level-list"></div>
+        </div>
+        <input type="button" class="key" style="bottom: 10px; right: 10px;" value="→" onclick="moveDir(0);" />
+        <input type="button" class="key" style="bottom: 100px; right: 100px;" value="↑" onclick="moveDir(1);" />
+        <input type="button" class="key" style="bottom: 10px; right: 190px;" value="←" onclick="moveDir(2);" />
+        <input type="button" class="key" style="bottom: 10px; right: 100px;" value="↓" onclick="moveDir(3);" />
+    </div>
+    <script src="./math.js"></script>
+    <script src="./tree.js"></script>
+    <script src="./map.js"></script>
+    <script src="./rendering.js"></script>
+    <script src="./serialization.js"></script>
+    <script>
+        const canvas = document.getElementById('canvas');
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+
+        let latestLevel = parseInt(localStorage.getItem('latestLevel') || 1);
+        let level;
+        let gameMap;
+        let undoDeltas;
+        let renderTree;
+        let animationStep = 0;
+
+        initializeLevel(window.location.hash ? -1 : parseInt(localStorage.getItem('level') || 1));
+
+        function initializeLevel(newLevel) {
+            level = newLevel;
+            if (level !== -1) {
+                localStorage.setItem('level', level);
+            }
+            if (level > latestLevel) {
+                latestLevel = level;
+                localStorage.setItem('latestLevel', latestLevel);
+            }
+
+            let innerHTML = '';
+            for (let i = 1; i <= latestLevel; i++) {
+                if (i !== level) {
+                    innerHTML += `<input type="button" value="Go to level ${i}" onclick="initializeLevel(${i});" />`;
+                }
+            }
+            document.getElementById('level-list').innerHTML = innerHTML;
+
+            if (level === -1) {
+                document.getElementById('current-level').value = 'Custom';
+                gameMap = deserialize(atob(window.location.hash.substring(1)));
+                undoDeltas = [];
+                redrawMap();
+            } else {
+                document.getElementById('current-level').value = `Level ${level}`;
+                fetch(`./levels/${level.toString().padStart(2, '0')}.txt`)
+                    .then(data => data.text())
+                    .then(text => {
+                        gameMap = deserialize(text);
+                        undoDeltas = [];
+                        redrawMap();
+                    });
+            }
+        }
+
+        function redrawMap() {
+            renderTree = toRenderTree(gameMap);
+            render(canvas, renderTree.getPolygons());
+        }
+
+        function moveDir(dir) {
+            if (animationStep !== 0) {
+                return;
+            }
+
+            const { moves, undoDelta } = movePlayer(gameMap, dir);
+            renderTree.executeMoves(moves);
+            const animationMap = new Map();
+            for (const { animate, animationKey, points } of renderTree.getPolygons()) {
+                if (animate) {
+                    animationMap.set(animationKey, points);
+                }
+            }
+            undoDeltas.push(undoDelta);
+            renderTree = toRenderTree(gameMap, dir);
+            animationStep = NUM_ANIMATION_STEPS;
+            const polygons = renderTree.getPolygons();
+
+            function animate() {
+                if (animationStep > 0) {
+                    animationStep--;
+                    setTimeout(animate, animationStep === 0 ? 0 : 40);
+                    render(canvas, polygons, animationMap, animationStep);
+                } else if (gameMap !== undefined && isWin(gameMap)) {
+                    gameMap = undefined;
+                    alert('You win!');
+                    initializeLevel(level === -1 ? -1 : level + 1);
+                }
+            }
+            animate();
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) {
+                return;
+            }
+            if (e.code === 'KeyZ') {
+                if (undoDeltas.length > 0) {
+                    const undoDelta = undoDeltas.pop();
+                    applyGameDelta(gameMap, undoDelta);
+                    redrawMap();
+                }
+                e.preventDefault();
+            } else if (e.code === 'KeyR') {
+                initializeLevel(level);
+                e.preventDefault();
+            } else {
+                const dir = {
+                    ArrowRight: 0, ArrowUp: 1, ArrowLeft: 2, ArrowDown: 3,
+                    KeyD: 0, KeyW: 1, KeyA: 2, KeyS: 3,
+                }[e.code];
+                if (dir !== undefined) {
+                    moveDir(dir);
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head><script>window.ga=window.ga||function(){};window.gtag=window.gtag||function(){};window.dataLayer=window.dataLayer||[];window._gaq=window._gaq||[];</script>
+    <title>Parity</title>
+    <!-- Begin Facebook Metadata -->
+
+    <meta property="fb:app_id" content="916448168386651" />
+    <meta property="og:url" content="https://www.abefehr.com/parity/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Parity" />
+    <meta property="og:image" content="https://www.abefehr.com/parity/images/screenshot.png" />
+    <meta property="og:description" content="An addicting numbers puzzle game.">
+    <meta name="description" content="An addicting numbers puzzle game.">
+
+    <!-- End Facebook Metadata -->
+    <script src="scripts/production.min.js"></script>
+    
+    <link href="styles/style.css" rel="stylesheet" type="text/css" />
+    <link href="styles/mobile.css" rel="stylesheet" type="text/css" media="screen and (max-device-width:800px)" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#cccccc">
+    <link rel="manifest" href="manifest.json">
+    
+
+    <!-- Begin Google Analytics -->
+    
+    <!-- End Google Analytics -->
+  </head>
+  <body>
+    <!-- Begin Clay -->
+    
+
+
+    <!-- Begin Facebook SDK -->
+    
+    <!-- End Facebook SDK -->
+
+    <div id="container">
+      <p id="title" class="light poiret center">parity</p>
+      <div id="box">
+        <div id="overlay">
+          <h1></h1>
+          <div id="content"></div>
+          <!-- this button is in a holder so that I can center it and control its height properly -->
+          <div id="holder">
+            <button> </button>
+          </div>
+        </div>
+        <div id="swipeArea"></div>
+        <div class="dSelected" id="selector"></div>
+        <!-- The arrow that guides the user for the very first level -->
+        <div id="introtutorial"></div>
+        <table id="board">
+          <tbody id="board_body">
+            <tr>
+              <td class="cell center" data-x="0" data-y="0">4</td>
+              <td class="cell center" data-x="1" data-y="0">4</td>
+              <td class="cell center" data-x="2" data-y="0">4</td>
+            </tr>
+            <tr>
+              <td class="cell center" data-x="0" data-y="1">4</td>
+              <td class="cell center" data-x="1" data-y="1">4</td>
+              <td class="cell center" data-x="2" data-y="1">4</td>
+            </tr>
+            <tr>
+              <td class="cell center" data-x="0" data-y="2">4</td>
+              <td class="cell center selected" data-x="1" data-y="2">4</td>
+              <td class="cell center" data-x="2" data-y="2">4</td>
+            </tr>
+            <tr>
+              <td colspan="2"><a id="level" href="#" class="light poiret left">level #</a></td>
+              <td colspan="2" class="right">
+                <a id="reset" href="#" class="poiret"><img src="images/reset.png" style="width:7vh;" /></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="text-align:center;margin:1vh;">
+        
+        <!-- parity_underneath_fixed -->
+        
+        
+      </div>
+    </div>
+    <!-- Begin Facebook Like Button -->
+    <div class="fb-like" data-href="https://www.abefehr.com/parity/" data-layout="box_count" data-action="like" data-show-faces="true" data-share="false"></div>
+    <!-- End Facebook Like Button -->
+  </body>
+</html>

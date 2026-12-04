@@ -1,0 +1,227 @@
+<html>
+
+<head>
+    <title>Patrick's Hyperbox editor</title>
+    <meta charset="UTF-8">
+    <style>
+        div {
+            margin-bottom: 5px;
+        }
+
+        .selected {
+            font-weight: bold;
+        }
+
+        .group {
+            margin-right: 10px;
+        }
+
+        canvas {
+            width: 1200px;
+            height: 800px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="menu">
+        <input type="button" value="New" onclick="gameMap = newGameMap(4); updateHtml();" />
+
+        <input id="load" type="file" style="display:none;" />
+        <input type="button" value="Load" onclick="document.getElementById('load').click();" />
+
+        <a id="download" download="hyperbox.txt" style="display:none;"></a>
+        <input type="button" value="Save" onclick="download();" />
+
+        <input type="button" value="Play" onclick="window.open('index.html#' + btoa(serialize(gameMap)), '_blank');" />
+    </div>
+    <hr>
+    <div>
+        <span id="block-select"></span>
+        <input type="button" value="Add new block" onclick="createNewBlock();" />
+    </div>
+    <div id="block-info"></div>
+    <hr>
+    <div>
+        <span class="group">
+            <span>Add: </span>
+            <span id="item-select"></span>
+        </span>
+        <span class="group">
+            <span>Change: </span>
+            <span id="action-select"></span>
+        </span>
+    </div>
+    <canvas id="canvas"></canvas>
+
+    <script src="./math.js"></script>
+    <script src="./tree.js"></script>
+    <script src="./map.js"></script>
+    <script src="./rendering.js"></script>
+    <script src="./serialization.js"></script>
+    <script>
+        const canvas = document.getElementById('canvas');
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+
+        let gameMap;
+        let polygons;
+        let selectedBlockIndex = 0;
+        let selectableItems = [];
+        let selectableActions = [];
+        let selectionType = 0;
+        let selectionIndex = 0;
+
+        function reloadHash() {
+            gameMap = window.location.hash ? deserialize(atob(window.location.hash.substring(1))) : newGameMap(4);
+            updateHtml();
+        }
+        window.addEventListener('hashchange', reloadHash);
+
+        document.getElementById('load').addEventListener('change', e => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                gameMap = deserialize(reader.result);
+                selectedBlockIndex = 0;
+                updateHtml();
+            };
+            reader.readAsText(e.target.files[0]);
+        });
+
+        function download() {
+            const downloadLink = document.getElementById('download');
+            downloadLink.href = window.URL.createObjectURL(new Blob([serialize(gameMap)], { type: 'text/plain' }));
+            downloadLink.click();
+        }
+
+        function createNewBlock() {
+            addBlockToGameMap(gameMap, {});
+            selectedBlockIndex = gameMap.blocks.length - 1;
+            updateHtml();
+        }
+
+        canvas.addEventListener('mousedown', e => {
+            const { left, top } = canvas.getBoundingClientRect();
+            const x = e.clientX - left, y = e.clientY - top;
+            const coordinate = findContainingNode(polygons, x, y, 0);
+            if (coordinate !== undefined) {
+                const { blockIndex, nodeIndex } = coordinate;
+                if (selectionType === 0) {
+                    const [label, type, childBlockIndex] = selectableItems[selectionIndex];
+                    updateContents(gameMap, blockIndex, nodeIndex, type, childBlockIndex);
+                } else if (selectionType === 1) {
+                    const node = gameMap.blocks[blockIndex].nodes[nodeIndex];
+                    node.facingNeighborIndex = (node.facingNeighborIndex + 1) % gameMap.p;
+                }
+                updateHtml();
+            }
+            e.preventDefault();
+        });
+
+        function updateBlockSelect() {
+            let innerHTML = '';
+            for (let i = 0; i < gameMap.blocks.length; i++) {
+                const style = i === selectedBlockIndex ? 'class="selected"' : '';
+                innerHTML += `<input type="button" ${style} value="Block ${i + 1}" onclick="selectedBlockIndex = ${i}; updateHtml();" />`;
+            }
+            document.getElementById('block-select').innerHTML = innerHTML;
+        }
+
+        function updateBlock(newProperties) {
+            updateBlockInGameMap(gameMap, gameMap.blocks[selectedBlockIndex], newProperties);
+        }
+
+        function updateBlockInfo() {
+            let innerHTML = '';
+            if (selectedBlockIndex < gameMap.blocks.length) {
+                const block = gameMap.blocks[selectedBlockIndex];
+                innerHTML = `
+<span class="group">
+    Squares per vertex: <input type="number" min="5" max="7" value="${block.q}"
+    onchange="updateBlock({q: parseInt(value)}); updateCanvas();" />
+</span>
+<span class="group">
+    Max distance: <input type="number" min="1.0" max="6.0" value="${block.max_r}"
+    onchange="updateBlock({max_r: parseFloat(value)}); updateCanvas();" />
+</span>
+<span class="group">
+    Min steps to exit: <input type="number" min="0" max="5" value="${block.minRadius}"
+    onchange="updateBlock({minRadius: parseInt(value)}); updateCanvas();" />
+</span>
+<span class="group">
+    Hue: <input type="number" min="0" max="359" value="${block.hue}"
+    onchange="updateBlock({hue: parseInt(value)}); updateCanvas();" />
+</span>
+<span class="group">
+    Sat: <input type="number" min="0" max="1.00" value="${block.sat}"
+    onchange="updateBlock({sat: parseFloat(value)}); updateCanvas();" />
+</span>
+<span class="group">
+    Val: <input type="number" min="0" max="1.00" value="${block.val}"
+    onchange="updateBlock({val: parseFloat(value)}); updateCanvas();" />
+</span>
+<span class="group">
+    Is player: <input type="checkbox" ${block.player ? 'checked' : ''}
+    onchange="updateBlock({player: checked}); updateCanvas();"/>
+</span>
+                `;
+            }
+            document.getElementById('block-info').innerHTML = innerHTML;
+        }
+
+        function updateItemSelect() {
+            selectableItems = [
+                ['Empty space', 'Empty', undefined],
+                ['Wall', 'Wall', undefined],
+                ['Button', 'Button', undefined],
+                ['Player button', 'PlayerButton', undefined],
+            ];
+            for (let i = 0; i < gameMap.blocks.length; i++) {
+                selectableItems.push([`Block ${i + 1}`, 'Ref', i]);
+            }
+            let innerHTML = '';
+            for (let i = 0; i < selectableItems.length; i++) {
+                const [label, type, childBlockIndex] = selectableItems[i];
+                const style = selectionType === 0 && i === selectionIndex ? 'class="selected"' : '';
+                innerHTML += `
+<input type="button" ${style} value="${label}" onclick="selectionType = 0; selectionIndex = ${i}; updateHtml();" />
+                `;
+            }
+            document.getElementById('item-select').innerHTML = innerHTML;
+        }
+
+        function updateActionSelect() {
+            selectableActions = [
+                ['Orientation', 'Orientation'],
+            ];
+            let innerHTML = '';
+            for (let i = 0; i < selectableActions.length; i++) {
+                const [label, type] = selectableActions[i];
+                const style = selectionType === 1 && i === selectionIndex ? 'class="selected"' : '';
+                innerHTML += `
+<input type="button" ${style} value="${label}" onclick="selectionType = 1; selectionIndex = ${i}; updateHtml();" />
+                `;
+            }
+            document.getElementById('action-select').innerHTML = innerHTML;
+        }
+
+        function updateCanvas() {
+            polygons = toRenderTree(gameMap, undefined, selectedBlockIndex).getPolygons();
+            render(canvas, polygons);
+            history.replaceState(null, null, '#' + btoa(serialize(gameMap)));
+        }
+
+        function updateHtml() {
+            updateBlockSelect();
+            updateBlockInfo();
+            updateItemSelect();
+            updateActionSelect();
+            updateCanvas();
+        }
+
+        reloadHash();
+    </script>
+</body>
+
+</html>

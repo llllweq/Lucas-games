@@ -1,0 +1,33 @@
+/* toasts */
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column-reverse;gap:8px;z-index:8;width:min(460px,calc(100% - 32px));pointer-events:none}
+.toast{pointer-events:none;background:var(--paper);border:3px solid var(--edge);border-radius:14px;box-shadow:3px 3px 0 var(--edge);padding:9px 12px;display:flex;gap:10px;align-items:center;animation:pop .25s cubic-bezier(.3,1.6,.6,1)}
+.toast.good{background:#DFFBEA} .toast.bad{background:#FFE1E4} .toast.goal{background:#FFF3C4}
+.toast .b{pointer-events:auto}
+/* A long answer ("Roll back the zone file $15k") wraps in its button instead of squeezing the message to a column. */
+.toast .tx{flex:1 1 auto;min-width:0} .toast>.b{max-width:42%;white-space:normal;line-height:1.15}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg .b{white-space:normal;text-align:left}
+/* A segmented control: one framed row of equal tabs, the active one filled like the HUD's speed buttons (Pie Control). */
+.segc{display:flex;gap:3px;padding:3px;margin:6px 0 10px;border:3px solid var(--edge);border-radius:14px;background:var(--soft);box-shadow:3px 3px 0 var(--edge)}
+.segc button{flex:1 1 0;min-width:0;min-height:40px;padding:3px 2px;border:2.5px solid transparent;border-radius:10px;background:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:min(13.5px,3.6vw);line-height:1.1;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}
+.segc button:hover{background:var(--paper)}
+.segc button.on{background:var(--sun);border-color:var(--edge)}
+.segc button:focus-visible{outline:3px solid var(--me);outline-offset:1px}
+.toast .tx{flex:1;font-size:13px;line-height:1.35}
+.toast .tx b{font-family:var(--display);font-size:14.5px}
+@keyframes pop{from{transform:scale(.8) translateY(10px);opacity:0}}
+
+#hint{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 76px);background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:12.5px;z-index:3;pointer-events:none;max-width:min(440px,calc(100% - 32px));text-align:center;box-shadow:3px 3px 0 rgba(30,38,64,.25)}
+
+/* A toast that points somewhere opens it on a tap; repeats show a count. One shows at a time: the others wait hidden
+   behind it (.tq), counted on its 1/N › button; 🔕 sends that topic to the NOC log from now on. */
+.toast.tgo{pointer-events:auto;cursor:pointer}
+.toast.tgo:hover{transform:translateY(-1px)}
+.toast .tn{margin-right:2px;vertical-align:1px}
+.toast.tq{display:none}
+.toast .tnav:empty{display:none}
+.tnext{pointer-events:auto;flex:none;border:2.5px solid var(--edge);border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:2px 2px 0 var(--edge);padding:3px 9px;min-height:30px;font:800 12px var(--body);cursor:pointer;white-space:nowrap}
+.toast .tmute{pointer-events:auto;flex:none;min-width:32px;padding:2px 6px;opacity:.75}
+.toast .tmute:hover,.toast .tmute:focus-visible{opacity:1}
+.toast.undo{background:var(--ink);color:var(--paper)}
+.toast.undo .b{background:var(--sun);color:var(--on)}
