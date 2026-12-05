@@ -7,7 +7,7 @@ A proof-of-concept collection of 236 open-source HTML5 games, served with GitHub
 - `config.js`: the beta-login backend URL. `apps-script/`: the Google Apps Script backend and `SETUP.md`.
 
 ## Beta access
-Testers enter a beta code once (no name). Each code is assigned to a person in the admin panel, and each new login is recorded (time, code, assigned-to name) in a private Google Sheet via the Apps Script web app. The admin code and the code list are never in this repo. See `apps-script/SETUP.md`. Until `config.js` is set, the gate shows "backend not configured"; append `?dev` to the URL to preview.
+Testers enter a beta code once (no name). Each tester code is assigned to a person in the admin panel, and each new login is recorded (time, code, assigned-to name) in a private Google Sheet via the Apps Script web app. The owner code is checked in the browser against a hash (not stored as plaintext) and works without the backend; tester codes need the Sheet. The plaintext owner code and the tester code list are never in this repo. See `apps-script/SETUP.md`. Until `config.js` is set, tester logins show "backend not configured"; append `?dev` to the URL to preview.
 
 ## Licensing
 Every game keeps its original LICENSE file in its folder. Licenses: MIT (186), GPL-3.0 (28), BSD-3-Clause (8), Apache-2.0 (8), GPL-2.0 (2), MPL-2.0 (1), Unlicense (1), AGPL-3.0 (1), CC-BY-SA-4.0 (1).

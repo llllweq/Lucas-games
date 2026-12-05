@@ -34,7 +34,9 @@ shared or published. The admin code is stored only as a Script Property, never i
 2. Commit and push to `main`. After the GitHub Pages build (about a minute) the login screen will work.
 
 ## Using it
-- Log in on the site with just your admin code. An **Admin** button appears in the header.
+- The owner code is checked in the browser (as a hash, not as plaintext) and works even before this backend is set up. It unlocks the games and shows the **Admin** button.
+- Tester codes still need this backend.
+- Once the web app is connected, log in with the owner code again so the admin panel can load codes and logs from the Sheet.
 - **Codes** tab: add a code (3 to 12 digits; *Generate* makes a random 6-digit one) and a required
   "Assigned to" name, or remove a code. Removing a code logs out anyone using it the next time they load the site.
 - **Login log** tab: every successful login, newest first: time, the code, and who that code is assigned to.

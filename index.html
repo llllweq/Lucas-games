@@ -89,6 +89,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="admin">
 <div class="bar"><button class="btn" id="aback">&larr; Games</button><h2>Admin</h2></div>
 <div class="tabs"><button class="btn primary" data-tab="codes">Codes</button><button class="btn" data-tab="log">Login log</button></div>
+<div id="backend-note" style="display:none;color:#ffd27a;margin:8px 0 12px;font-size:15px">Connect the Google Sheet backend to manage codes and view logs</div>
 <div id="amsg"></div>
 <div class="panel" id="tab-codes">
 <form id="addform"><input id="ncode" placeholder="New code (digits)" inputmode="numeric" pattern="[0-9]{3,12}" required><input id="nwho" placeholder="Assigned to" maxlength="40" required><button class="btn" type="button" id="gen">Generate</button><button class="btn primary" type="submit">Add code</button></form>
@@ -104,6 +105,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 (function(){
 var API=(window.LG_CONFIG&&LG_CONFIG.API_URL)||'',CONFIGURED=/^https:\/\/script\.google(usercontent)?\.com\//.test(API);
 var DEV=/[?&]dev\b/.test(location.search);
+// SHA-256 of the owner code (hex). The plaintext code is not in this file.
+var OWNER_HASH='1ea65ea38f2f574b3875ba895e4ff76b284b7725041612dfa0fdcc81d49e0f4f';
+function sha256hex(str){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')})}
 var $=function(id){return document.getElementById(id)};
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var games=[],byId={},favs=LS.get('lg_favs',[]),recent=LS.get('lg_recent',[]),filter='all',session=null;
@@ -116,24 +120,38 @@ function unlock(){document.body.classList.remove('locked');$('gate').style.displ
  $('user').textContent=session?(session.assignedTo?('👤 '+session.assignedTo):(session.admin?'👤 Admin':(session.dev?'👤 preview':''))):'';$('adminbtn').style.display=session&&session.admin?'':'none';$('logout').style.display=session&&!session.dev?'':'none';route()}
 function lock(msg,cls){document.body.classList.add('locked');$('gate').style.display='flex';setMsg(msg||'',cls)}
 function setMsg(t,cls){var m=$('gmsg');m.textContent=t;m.className=cls||''}
+function grantOwner(server){
+ var now=Date.now();
+ session={owner:true,admin:true,assignedTo:'Admin',code:'',token:(server&&server.token)||'',exp:(server&&server.exp)||(now+30*86400e3)};
+ LS.set('lg_session',session);$('gcode').value='';setMsg('');unlock();
+}
 function startGate(){
  if(DEV){session={assignedTo:'preview',dev:true};unlock();return}
  var s=LS.get('lg_session',null);
- if(s&&s.exp>Date.now()&&s.token){session=s;unlock();
-  if(CONFIGURED)api({action:'check',code:s.code,token:s.token,exp:s.exp,admin:!!s.admin}).then(function(r){if(r&&r.ok===false){LS.del('lg_session');session=null;lock('Your access has ended. Enter a valid beta code.')}}).catch(function(){});
+ if(s&&s.exp>Date.now()&&(s.token||s.owner)){session=s;unlock();
+  if(CONFIGURED&&s.token)api({action:'check',code:s.code,token:s.token,exp:s.exp,admin:!!s.admin}).then(function(r){if(r&&r.ok===false){if(s.owner){session.token='';LS.set('lg_session',session)}else{LS.del('lg_session');session=null;lock('Your access has ended. Enter a valid beta code.')}}}).catch(function(){});
   return}
  LS.del('lg_session');
- lock(CONFIGURED?'':'Backend not configured yet: the Apps Script URL still needs to go in config.js. Logins will work once it is set (preview: add ?dev to the address).','info');
+ lock(CONFIGURED?'':'Backend not configured yet: tester codes need the Apps Script URL in config.js. The owner code still works. Preview: add ?dev to the address.','info');
 }
 $('gform').onsubmit=function(e){e.preventDefault();
  var code=$('gcode').value.trim();
  if(!/^\d{3,12}$/.test(code)){setMsg('The beta code is a number.');return}
- if(!CONFIGURED){setMsg('Backend not configured yet, so codes cannot be checked. (Preview: add ?dev to the address.)','info');return}
  $('gbtn').disabled=true;setMsg('Checking…','info');
- api({action:'login',code:code}).then(function(r){$('gbtn').disabled=false;
-  if(r&&r.ok){session={assignedTo:r.assignedTo||(r.admin?'Admin':''),code:r.admin?'':code,token:r.token,exp:r.exp,admin:!!r.admin};LS.set('lg_session',session);$('gcode').value='';setMsg('');unlock()}
-  else setMsg(r&&r.error==='invalid_code'?'That code is not valid.':'Could not log in. Check the code and try again.')
- }).catch(function(){$('gbtn').disabled=false;setMsg('Could not reach the server. Try again.')})};
+ function testerLogin(){
+  if(!CONFIGURED){$('gbtn').disabled=false;setMsg('Backend not configured yet, so tester codes cannot be checked. (Preview: add ?dev to the address.)','info');return}
+  api({action:'login',code:code}).then(function(r){$('gbtn').disabled=false;
+   if(r&&r.ok){session={assignedTo:r.assignedTo||(r.admin?'Admin':''),code:r.admin?'':code,token:r.token,exp:r.exp,admin:!!r.admin,owner:!!r.admin};LS.set('lg_session',session);$('gcode').value='';setMsg('');unlock()}
+   else setMsg(r&&r.error==='invalid_code'?'That code is not valid.':'Could not log in. Check the code and try again.')
+  }).catch(function(){$('gbtn').disabled=false;setMsg('Could not reach the server. Try again.')});
+ }
+ sha256hex(code).then(function(h){
+  if(h===OWNER_HASH){
+   if(CONFIGURED)return api({action:'login',code:code}).then(function(r){$('gbtn').disabled=false;grantOwner(r&&r.ok&&r.admin?r:null)}).catch(function(){$('gbtn').disabled=false;grantOwner(null)});
+   $('gbtn').disabled=false;grantOwner(null);return;
+  }
+  testerLogin();
+ }).catch(function(){$('gbtn').disabled=false;setMsg('Could not check the code in this browser. Open the site over HTTPS and try again.')})};
 $('logout').onclick=function(){LS.del('lg_session');session=null;home();document.body.classList.remove('admin-open');lock('Logged out.','info')};
 
 /* ---------- grid ---------- */
@@ -183,7 +201,9 @@ window.addEventListener('hashchange',route);window.addEventListener('popstate',r
 var codesCache=[],logCache=[];
 function aMsg(t){$('amsg').textContent=t||''}
 function adminCall(p){p.token=session.token;p.exp=session.exp;return api(p).then(function(r){if(r&&r.error==='not_admin'){aMsg('Admin session expired. Log out and log in again with your admin code.');throw 0}return r})}
-$('adminbtn').onclick=function(){if(!session||!session.admin)return;if(location.hash)home();document.body.classList.add('admin-open');loadCodes();loadLog()};
+$('adminbtn').onclick=function(){if(!session||!session.admin)return;if(location.hash)home();document.body.classList.add('admin-open');
+ var ready=CONFIGURED&&session.token;$('backend-note').style.display=ready?'none':'block';
+ if(ready){aMsg('');loadCodes();loadLog()}else{$('codes').innerHTML='';$('log').innerHTML='';aMsg('')}};
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('primary',x===b)});$('tab-codes').style.display=b.dataset.tab==='codes'?'':'none';$('tab-log').style.display=b.dataset.tab==='log'?'':'none'}});
 function fmt(t){if(!t)return'';var d=new Date(t);return isNaN(d)?t:d.toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}
 function showCodes(r){if(!r||!r.ok){aMsg('Error: '+(r&&r.error||'unknown'));return}codesCache=r.codes;
@@ -195,7 +215,7 @@ function showLog(){var q=$('lfilter').value.trim().toLowerCase();
 function loadLog(){adminCall({action:'getLog',limit:1000}).then(function(r){if(r&&r.ok){logCache=r.log;showLog()}}).catch(function(){})}
 $('lrefresh').onclick=loadLog;$('lfilter').oninput=showLog;
 $('gen').onclick=function(){var c;do{c=String(Math.floor(100000+Math.random()*900000))}while(codesCache.some(function(x){return x.code===c}));$('ncode').value=c};
-$('addform').onsubmit=function(e){e.preventDefault();var c=$('ncode').value.trim(),who=$('nwho').value.trim();if(!/^\d{3,12}$/.test(c)){aMsg('Codes are 3–12 digits.');return}if(!who){aMsg('Enter who this code is assigned to.');return}
+$('addform').onsubmit=function(e){e.preventDefault();if(!CONFIGURED||!session||!session.token){aMsg('Connect the Google Sheet backend to manage codes and view logs');return}var c=$('ncode').value.trim(),who=$('nwho').value.trim();if(!/^\d{3,12}$/.test(c)){aMsg('Codes are 3–12 digits.');return}if(!who){aMsg('Enter who this code is assigned to.');return}
  aMsg('Adding…');adminCall({action:'addCode',code:c,assignedTo:who}).then(function(r){if(r.ok){aMsg('Added '+c+' for '+who+'.');$('ncode').value='';$('nwho').value='';showCodes(r)}else aMsg(r.error==='exists'?'That code already exists.':r.error==='reserved'?'That code is reserved.':r.error==='assigned_to_required'?'Enter who this code is assigned to.':'Error: '+r.error)}).catch(function(e){if(e!==0)aMsg('Could not reach the server.')})};
 $('codes').onclick=function(e){var b=e.target.closest('[data-rm]');if(!b)return;if(!confirm('Remove code '+b.dataset.rm+'? Anyone using it will be logged out.'))return;
  adminCall({action:'removeCode',code:b.dataset.rm}).then(function(r){aMsg(r.ok?'Removed.':'Error: '+r.error);showCodes(r)}).catch(function(){})};
