@@ -34,13 +34,12 @@ shared or published. The admin code is stored only as a Script Property, never i
 2. Commit and push to `main`. After the GitHub Pages build (about a minute) the login screen will work.
 
 ## Using it
-- Log in on the site with your name + admin code. An **Admin** button appears in the header.
-- **Codes** tab: add a code (3 to 12 digits; *Generate* makes a random 6-digit one) with an optional
+- Log in on the site with just your admin code. An **Admin** button appears in the header.
+- **Codes** tab: add a code (3 to 12 digits; *Generate* makes a random 6-digit one) and a required
   "Assigned to" name, or remove a code. Removing a code logs out anyone using it the next time they load the site.
-- **Login log** tab: every successful login, newest first: time, the name they typed, the code, and who
-  that code is assigned to.
+- **Login log** tab: every successful login, newest first: time, the code, and who that code is assigned to.
 - You can also look at the Sheet directly; it's yours. Rows you add by hand in `Codes` work too
-  (put the code in column A, the person in column B).
+  (put the code in column A, the person in column B). Column B is required for the site to know whose code it is.
 
 ## Updating the script later
 Paste the new code, Save, then **Deploy > Manage deployments > (pencil) Edit > Version: New version > Deploy**.

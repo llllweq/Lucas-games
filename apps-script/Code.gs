@@ -3,7 +3,7 @@
  *
  * Bound to a PRIVATE Google Sheet with two tabs:
  *   Codes: Code | Assigned To | Created | Note
- *   Log:   Time | Name Entered | Code | Assigned To | Type
+ *   Log:   Time | Code | Assigned To | Type
  *
  * Script Properties (Project Settings > Script properties):
  *   ADMIN_CODE   = your admin code (never put it in the website code)
@@ -45,37 +45,36 @@ function doPost(e) {
 /* ---------- tester + admin login ---------- */
 
 function login_(req) {
-  var name = cleanName_(req.name);
   var code = cleanCode_(req.code);
-  if (!name || !code) { Utilities.sleep(800); return { ok: false, error: 'missing' }; }
+  if (!code) { Utilities.sleep(800); return { ok: false, error: 'missing' }; }
   var now = Date.now();
   var adminCode = String(props_().getProperty('ADMIN_CODE') || '');
   if (adminCode && code === adminCode) {
-    appendLog_(name, code, '(admin)', 'admin');
+    appendLog_(code, '(admin)', 'admin');
     var exp = now + ADMIN_HOURS * 3600e3;
-    return { ok: true, admin: true, name: name, token: sign_('admin', name, exp), exp: exp };
+    return { ok: true, admin: true, assignedTo: 'Admin', token: sign_('admin', exp), exp: exp };
   }
   var row = findCode_(code);
   if (!row) { Utilities.sleep(1200); return { ok: false, error: 'invalid_code' }; }
-  appendLog_(name, code, row.assignedTo, 'tester');
+  appendLog_(code, row.assignedTo, 'tester');
   var texp = now + TESTER_DAYS * 86400e3;
-  // Tester response: only their own session info. Never codes, names or log rows.
-  return { ok: true, admin: false, name: name, token: sign_(code, name, texp), exp: texp };
+  // Tester response: only their own session info. Never other codes, names or log rows.
+  return { ok: true, admin: false, assignedTo: row.assignedTo, token: sign_(code, texp), exp: texp };
 }
 
 // Validates a stored session (called by the launcher on load). Does not log.
 function check_(req) {
-  var name = cleanName_(req.name), exp = Number(req.exp), token = String(req.token || '');
-  if (!name || !exp || !token || exp < Date.now()) return { ok: false };
-  if (req.admin) return { ok: token === sign_('admin', name, exp), admin: true };
+  var exp = Number(req.exp), token = String(req.token || '');
+  if (!exp || !token || exp < Date.now()) return { ok: false };
+  if (req.admin) return { ok: token === sign_('admin', exp), admin: true };
   var code = cleanCode_(req.code);
-  if (!code || token !== sign_(code, name, exp)) return { ok: false };
+  if (!code || token !== sign_(code, exp)) return { ok: false };
   return { ok: !!findCode_(code), admin: false }; // removing a code revokes its sessions
 }
 
 function admin_(req, fn) {
-  var name = cleanName_(req.name), exp = Number(req.exp), token = String(req.token || '');
-  if (!name || !exp || exp < Date.now() || token !== sign_('admin', name, exp)) {
+  var exp = Number(req.exp), token = String(req.token || '');
+  if (!exp || exp < Date.now() || token !== sign_('admin', exp)) {
     Utilities.sleep(800);
     return { ok: false, error: 'not_admin' };
   }
@@ -96,12 +95,14 @@ function listCodes_() {
 
 function addCode_(req) {
   var code = cleanCode_(req.code);
+  var who = cleanName_(req.assignedTo);
   if (!code) return { ok: false, error: 'code_must_be_3_to_12_digits' };
+  if (!who) return { ok: false, error: 'assigned_to_required' };
   if (code === String(props_().getProperty('ADMIN_CODE') || '')) return { ok: false, error: 'reserved' };
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     if (findCode_(code)) return { ok: false, error: 'exists' };
-    sheet_('Codes').appendRow([safe_(code), safe_(cleanName_(req.assignedTo) || ''), new Date(), safe_(String(req.note || '').slice(0, 100))]);
+    sheet_('Codes').appendRow([safe_(code), safe_(who), new Date(), safe_(String(req.note || '').slice(0, 100))]);
   } finally { lock.releaseLock(); }
   return listCodes_();
 }
@@ -121,10 +122,14 @@ function getLog_(req) {
   var sh = sheet_('Log'), last = sh.getLastRow();
   if (last < 2) return { ok: true, log: [] };
   var start = Math.max(2, last - limit + 1);
-  var vals = sh.getRange(start, 1, last - start + 1, 5).getValues(), out = [];
+  var cols = sh.getLastColumn();
+  var vals = sh.getRange(start, 1, last - start + 1, cols).getValues(), out = [];
+  var header = String(sh.getRange(1, 2).getValue());
+  var oldNameCol = /name entered/i.test(header); // tolerate a leftover 5-column sheet
   for (var i = vals.length - 1; i >= 0; i--) { // newest first
-    out.push({ time: new Date(vals[i][0]).toISOString(), name: String(vals[i][1]), code: String(vals[i][2]),
-               assignedTo: String(vals[i][3] || ''), type: String(vals[i][4] || '') });
+    out.push(oldNameCol
+      ? { time: new Date(vals[i][0]).toISOString(), code: String(vals[i][2]), assignedTo: String(vals[i][3] || ''), type: String(vals[i][4] || '') }
+      : { time: new Date(vals[i][0]).toISOString(), code: String(vals[i][1]), assignedTo: String(vals[i][2] || ''), type: String(vals[i][3] || '') });
   }
   return { ok: true, log: out };
 }
@@ -139,9 +144,9 @@ function findCode_(code) {
   return null;
 }
 
-function appendLog_(name, code, assignedTo, type) {
+function appendLog_(code, assignedTo, type) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
-  try { sheet_('Log').appendRow([new Date(), safe_(name), safe_(code), safe_(assignedTo || ''), type]); }
+  try { sheet_('Log').appendRow([new Date(), safe_(code), safe_(assignedTo || ''), type]); }
   finally { lock.releaseLock(); }
 }
 
@@ -149,7 +154,7 @@ function sheet_(name) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
-    sh.appendRow(name === 'Codes' ? ['Code', 'Assigned To', 'Created', 'Note'] : ['Time', 'Name Entered', 'Code', 'Assigned To', 'Type']);
+    sh.appendRow(name === 'Codes' ? ['Code', 'Assigned To', 'Created', 'Note'] : ['Time', 'Code', 'Assigned To', 'Type']);
     sh.setFrozenRows(1);
     if (name === 'Codes') sh.getRange('A:A').setNumberFormat('@'); // keep codes as text
   }
@@ -164,8 +169,8 @@ function secret_() {
   return s;
 }
 
-function sign_(subject, name, exp) {
-  var raw = Utilities.computeHmacSha256Signature(subject + '|' + name + '|' + exp, secret_());
+function sign_(subject, exp) {
+  var raw = Utilities.computeHmacSha256Signature(subject + '|' + exp, secret_());
   return Utilities.base64EncodeWebSafe(raw).replace(/=+$/, '');
 }
 
