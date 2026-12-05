@@ -2,5 +2,5 @@
 // After deploying apps-script/Code.gs as a web app, paste its URL (ends in /exec) below.
 // This file never contains codes or the admin code; those live only in the private Google Sheet / Script Properties.
 window.LG_CONFIG = {
-  API_URL: "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE"
+  API_URL: "https://script.google.com/macros/s/AKfycbzErkOK-QH32J-Oe7RZuFkbT70ZNC_8GOQemIlNrw9VfgeO919UxVDwN9ELzvUtwAKiZQ/exec"
 };
