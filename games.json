@@ -1,5 +1,14 @@
 [
 {
+"id": "15-puzzle",
+"name": "15 Puzzle",
+"cat": "Puzzle",
+"path": "g/15-puzzle/",
+"thumb": "thumbs/15-puzzle.webp",
+"src": "https://github.com/arnisritins/15-Puzzle",
+"license": "MIT"
+},
+{
 "id": "2048",
 "name": "2048",
 "cat": "Puzzle",
@@ -221,6 +230,15 @@
 "keyboard": true
 },
 {
+"id": "breaklock",
+"name": "Breaklock",
+"cat": "Puzzle",
+"path": "g/breaklock/",
+"thumb": "thumbs/breaklock.webp",
+"src": "https://github.com/maxwellito/breaklock",
+"license": "MIT"
+},
+{
 "id": "hc-breakout",
 "name": "Breakout",
 "cat": "Arcade",
@@ -264,6 +282,24 @@
 "path": "g/bullethell/",
 "thumb": "thumbs/bullethell.webp",
 "src": "https://github.com/selenebun/bullethell",
+"license": "MIT"
+},
+{
+"id": "bushed-bricks",
+"name": "Bushed Bricks",
+"cat": "Puzzle",
+"path": "g/bushed-bricks/",
+"thumb": "thumbs/bushed-bricks.webp",
+"src": "https://github.com/shtange/bushed-bricks",
+"license": "MIT"
+},
+{
+"id": "cardflip-game",
+"name": "Card Flip",
+"cat": "Puzzle",
+"path": "g/cardflip-game/",
+"thumb": "thumbs/cardflip-game.webp",
+"src": "https://github.com/ANSHIKA1806/CardFlip_Game",
 "license": "MIT"
 },
 {
@@ -438,6 +474,16 @@
 "license": "MIT"
 },
 {
+"id": "cursedsouls",
+"name": "Cursed Souls",
+"cat": "Action",
+"path": "g/cursedsouls/",
+"thumb": "thumbs/cursedsouls.webp",
+"src": "https://github.com/Bozar/cursedSouls",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "custom-tetris",
 "name": "Custom Tetris",
 "cat": "Arcade",
@@ -576,6 +622,15 @@
 "license": "Apache-2.0"
 },
 {
+"id": "4playerchess",
+"name": "Four-Player Chess",
+"cat": "Board & Card",
+"path": "g/4playerchess/",
+"thumb": "thumbs/4playerchess.webp",
+"src": "https://github.com/KylerCondran/4PlayerChess",
+"license": "MIT"
+},
+{
 "id": "hc-frogger",
 "name": "Frogger",
 "cat": "Arcade",
@@ -609,6 +664,25 @@
 "path": "g/javascript-gauntlet/",
 "thumb": "thumbs/javascript-gauntlet.webp",
 "src": "https://github.com/jakesgordon/javascript-gauntlet",
+"license": "MIT",
+"keyboard": true
+},
+{
+"id": "go",
+"name": "Go",
+"cat": "Board & Card",
+"path": "g/go/",
+"thumb": "thumbs/go.webp",
+"src": "https://github.com/ismyrnow/Go",
+"license": "MIT"
+},
+{
+"id": "gothicvania-codex-demo",
+"name": "Gothicvania Church",
+"cat": "Platformer",
+"path": "g/gothicvania-codex-demo/",
+"thumb": "thumbs/gothicvania-codex-demo.webp",
+"src": "https://github.com/acatovic/gothicvania-codex-demo",
 "license": "MIT",
 "keyboard": true
 },
@@ -656,6 +730,15 @@
 "path": "g/hc-hangman/",
 "thumb": "thumbs/hc-hangman.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "hangmanjs",
+"name": "Hangman JS",
+"cat": "Word & Typing",
+"path": "g/hangmanjs/",
+"thumb": "thumbs/hangmanjs.webp",
+"src": "https://github.com/apache2op/HangmanJS",
 "license": "MIT"
 },
 {
@@ -746,6 +829,15 @@
 "path": "g/jimao/",
 "thumb": "thumbs/jimao.webp",
 "src": "https://github.com/odin1024/jimao",
+"license": "MIT"
+},
+{
+"id": "jsminesweeper",
+"name": "JS Minesweeper",
+"cat": "Puzzle",
+"path": "g/jsminesweeper/",
+"thumb": "thumbs/jsminesweeper.webp",
+"src": "https://github.com/DavidNHill/JSMinesweeper",
 "license": "MIT"
 },
 {
@@ -884,6 +976,15 @@
 "license": "MIT"
 },
 {
+"id": "maze-game",
+"name": "Maze Game",
+"cat": "Puzzle",
+"path": "g/maze-game/",
+"thumb": "thumbs/maze-game.webp",
+"src": "https://github.com/knightyun/maze-game",
+"license": "MIT"
+},
+{
 "id": "juego-memorama-js-html5",
 "name": "Memorama",
 "cat": "Puzzle",
@@ -899,6 +1000,15 @@
 "path": "g/hc-memory-card/",
 "thumb": "thumbs/hc-memory-card.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "memory-matching-game",
+"name": "Memory Matching",
+"cat": "Puzzle",
+"path": "g/memory-matching-game/",
+"thumb": "thumbs/memory-matching-game.webp",
+"src": "https://github.com/JitenRajpurohit/Memory-Matching-Game",
 "license": "MIT"
 },
 {
@@ -1195,6 +1305,15 @@
 "license": "MIT"
 },
 {
+"id": "piano",
+"name": "Piano",
+"cat": "Music",
+"path": "g/piano/",
+"thumb": "thumbs/piano.webp",
+"src": "https://github.com/theajack/piano",
+"license": "MIT"
+},
+{
 "id": "pig-game",
 "name": "Pig Dice",
 "cat": "Board & Card",
@@ -1214,6 +1333,15 @@
 "keyboard": true
 },
 {
+"id": "pingpongwebgl",
+"name": "Ping Pong 3D",
+"cat": "Arcade",
+"path": "g/pingpongwebgl/",
+"thumb": "thumbs/pingpongwebgl.webp",
+"src": "https://github.com/MortimerGoro/PingPongWebGL",
+"license": "MIT"
+},
+{
 "id": "pixel-leap",
 "name": "Pixel Leap",
 "cat": "Arcade",
@@ -1230,6 +1358,16 @@
 "thumb": "thumbs/pixelrpgrun.webp",
 "src": "https://github.com/imshota1009/PixelRPGRun",
 "license": "Apache-2.0"
+},
+{
+"id": "pixeltype",
+"name": "Pixel Type",
+"cat": "Word & Typing",
+"path": "g/pixeltype/",
+"thumb": "thumbs/pixeltype.webp",
+"src": "https://github.com/chenj-freedom/PixelType",
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "plinksy",
@@ -1315,6 +1453,15 @@
 "license": "MIT"
 },
 {
+"id": "rri",
+"name": "Railroad Ink",
+"cat": "Board & Card",
+"path": "g/rri/",
+"thumb": "thumbs/rri.webp",
+"src": "https://github.com/ondras/rri",
+"license": "MIT"
+},
+{
 "id": "sgt-range",
 "name": "Range",
 "cat": "Logic Puzzles",
@@ -1331,6 +1478,15 @@
 "thumb": "thumbs/rapid-dominance.webp",
 "src": "https://github.com/wenta/rapid-dominance",
 "license": "Apache-2.0"
+},
+{
+"id": "react-minesweeper-game",
+"name": "React Minesweeper",
+"cat": "Puzzle",
+"path": "g/react-minesweeper-game/",
+"thumb": "thumbs/react-minesweeper-game.webp",
+"src": "https://github.com/nbsp1221/react-minesweeper-game",
+"license": "MIT"
 },
 {
 "id": "sgt-rect",
@@ -1357,6 +1513,15 @@
 "path": "g/color-guess-game/",
 "thumb": "thumbs/color-guess-game.webp",
 "src": "https://github.com/NikhilNamal17/color-guess-game",
+"license": "MIT"
+},
+{
+"id": "rhythm-game",
+"name": "Rhythm Game",
+"cat": "Music",
+"path": "g/rhythm-game/",
+"thumb": "thumbs/rhythm-game.webp",
+"src": "https://github.com/ChloeLiang/rhythm-game",
 "license": "MIT"
 },
 {
@@ -1413,6 +1578,16 @@
 "thumb": "thumbs/javascript-roulette.webp",
 "src": "https://github.com/milsaware/javascript-roulette",
 "license": "GPL-3.0"
+},
+{
+"id": "runehunter",
+"name": "Rune Hunter",
+"cat": "Action",
+"path": "g/runehunter/",
+"thumb": "thumbs/runehunter.webp",
+"src": "https://github.com/Bozar/runeHunter",
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "sgt-samegame",
@@ -1950,6 +2125,15 @@
 "license": "MIT"
 },
 {
+"id": "tricolors",
+"name": "Tricolors",
+"cat": "Puzzle",
+"path": "g/tricolors/",
+"thumb": "thumbs/tricolors.webp",
+"src": "https://github.com/LastLeaf/tricolors",
+"license": "MIT"
+},
+{
 "id": "sgt-twiddle",
 "name": "Twiddle",
 "cat": "Logic Puzzles",
@@ -2073,6 +2257,15 @@
 "path": "g/wall-go/",
 "thumb": "thumbs/wall-go.webp",
 "src": "https://github.com/schaoss/wall-go",
+"license": "MIT"
+},
+{
+"id": "web-sudoku-puzzle-game",
+"name": "Web Sudoku",
+"cat": "Puzzle",
+"path": "g/web-sudoku-puzzle-game/",
+"thumb": "thumbs/web-sudoku-puzzle-game.webp",
+"src": "https://github.com/huaminghuangtw/Web-Sudoku-Puzzle-Game",
 "license": "MIT"
 },
 {
