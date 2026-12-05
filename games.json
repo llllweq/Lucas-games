@@ -27,6 +27,15 @@
 "license": "MIT"
 },
 {
+"id": "4d-tic-tac-toe",
+"name": "4D Tic-Tac-Toe",
+"cat": "Logic Puzzles",
+"path": "g/4d-tic-tac-toe/",
+"thumb": "thumbs/4d-tic-tac-toe.webp",
+"src": "https://github.com/turbomaze/4d-tic-tac-toe",
+"license": "MIT"
+},
+{
 "id": "adarkroom",
 "name": "A Dark Room",
 "cat": "Idle & Clicker",
@@ -64,6 +73,15 @@
 "keyboard": true
 },
 {
+"id": "angular6-memory-game",
+"name": "Angular Memory Game",
+"cat": "Puzzle",
+"path": "g/angular6-memory-game/",
+"thumb": "thumbs/angular6-memory-game.webp",
+"src": "https://github.com/leftstick/angular6-memory-game",
+"license": "GPL-3.0"
+},
+{
 "id": "hc-archery",
 "name": "Archery",
 "cat": "Arcade",
@@ -80,6 +98,16 @@
 "thumb": "thumbs/arrowpathpuzzle.webp",
 "src": "https://github.com/rakeshid03/arrowpathpuzzle",
 "license": "MIT"
+},
+{
+"id": "asteroidgame",
+"name": "Asteroid Game",
+"cat": "Shooter",
+"path": "g/asteroidgame/",
+"thumb": "thumbs/asteroidgame.webp",
+"src": "https://github.com/iamriskycahyan/AsteroidGame",
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "hc-asteroids",
@@ -183,12 +211,30 @@
 "license": "MIT"
 },
 {
+"id": "blackjack",
+"name": "Blackjack",
+"cat": "Board & Card",
+"path": "g/blackjack/",
+"thumb": "thumbs/blackjack.webp",
+"src": "https://github.com/Saganaki22/Blackjack",
+"license": "Apache-2.0"
+},
+{
 "id": "blicblock-js",
 "name": "Blicblock",
 "cat": "Puzzle",
 "path": "g/blicblock-js/",
 "thumb": "thumbs/blicblock-js.webp",
 "src": "https://github.com/cheshire137/blicblock-js",
+"license": "MIT"
+},
+{
+"id": "blocchi-puzzle",
+"name": "Blocchi Puzzle",
+"cat": "Puzzle",
+"path": "g/blocchi-puzzle/",
+"thumb": "thumbs/blocchi-puzzle.webp",
+"src": "https://github.com/gibbok/blocchi-puzzle",
 "license": "MIT"
 },
 {
@@ -209,6 +255,15 @@
 "src": "https://github.com/Aerolab/blockrain.js",
 "license": "MIT",
 "keyboard": true
+},
+{
+"id": "bonoeil-game",
+"name": "Bone It",
+"cat": "Platformer",
+"path": "g/bonoeil-game/",
+"thumb": "thumbs/bonoeil-game.webp",
+"src": "https://github.com/samyvera/bonoeil-game",
+"license": "MIT"
 },
 {
 "id": "bouble",
@@ -310,6 +365,15 @@
 "thumb": "thumbs/javascript-card-memory-game.webp",
 "src": "https://github.com/milsaware/Javascript-Card-Memory-Game",
 "license": "GPL-3.0"
+},
+{
+"id": "caro-board",
+"name": "Caro Board",
+"cat": "Board & Card",
+"path": "g/caro-board/",
+"thumb": "thumbs/caro-board.webp",
+"src": "https://github.com/TranHuuDat2004/Caro-Board",
+"license": "MIT"
 },
 {
 "id": "carrot-defense",
@@ -677,6 +741,15 @@
 "license": "MIT"
 },
 {
+"id": "gomoku-nexus",
+"name": "Gomoku Nexus",
+"cat": "Board & Card",
+"path": "g/gomoku-nexus/",
+"thumb": "thumbs/gomoku-nexus.webp",
+"src": "https://github.com/dabizilang1026/gomoku-nexus",
+"license": "MIT"
+},
+{
 "id": "gothicvania-codex-demo",
 "name": "Gothicvania Church",
 "cat": "Platformer",
@@ -713,6 +786,15 @@
 "thumb": "thumbs/guess-my-number.webp",
 "src": "https://github.com/catherineisonline/guess-my-number",
 "license": "MIT"
+},
+{
+"id": "guess-the-pair-two-player",
+"name": "Guess the Pair",
+"cat": "Puzzle",
+"path": "g/guess-the-pair-two-player/",
+"thumb": "thumbs/guess-the-pair-two-player.webp",
+"src": "https://github.com/bocaletto-luca/Guess-the-pair-two-player",
+"license": "GPL-3.0"
 },
 {
 "id": "guitar-bro",
@@ -832,6 +914,24 @@
 "license": "MIT"
 },
 {
+"id": "josekle",
+"name": "Joselle",
+"cat": "Logic Puzzles",
+"path": "g/josekle/",
+"thumb": "thumbs/josekle.webp",
+"src": "https://github.com/okonomichiyaki/josekle",
+"license": "MIT"
+},
+{
+"id": "jschess",
+"name": "JS Chinese Chess",
+"cat": "Board & Card",
+"path": "g/jschess/",
+"thumb": "thumbs/jschess.webp",
+"src": "https://github.com/syqking/jschess",
+"license": "MIT"
+},
+{
 "id": "jsminesweeper",
 "name": "JS Minesweeper",
 "cat": "Puzzle",
@@ -856,6 +956,25 @@
 "path": "g/keysprint-typing-test/",
 "thumb": "thumbs/keysprint-typing-test.webp",
 "src": "https://github.com/KeiferJoel/keysprint-typing-test",
+"license": "MIT"
+},
+{
+"id": "react-kinetic-asteroids",
+"name": "Kinetic Asteroids",
+"cat": "Shooter",
+"path": "g/react-kinetic-asteroids/",
+"thumb": "thumbs/react-kinetic-asteroids.webp",
+"src": "https://github.com/freiksenet/react-kinetic-asteroids",
+"license": "MIT",
+"keyboard": true
+},
+{
+"id": "king-of-the-hill",
+"name": "King of the Hill",
+"cat": "Strategy",
+"path": "g/king-of-the-hill/",
+"thumb": "thumbs/king-of-the-hill.webp",
+"src": "https://github.com/roozgh/king-of-the-hill",
 "license": "MIT"
 },
 {
@@ -947,6 +1066,15 @@
 "thumb": "thumbs/hc-mahjong-solitaire.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
 "license": "MIT"
+},
+{
+"id": "mahjong-solitaire",
+"name": "Mahjong Solitaire",
+"cat": "Puzzle",
+"path": "g/mahjong-solitaire/",
+"thumb": "thumbs/mahjong-solitaire.webp",
+"src": "https://github.com/bocaletto-luca/Mahjong-Solitaire",
+"license": "GPL-3.0"
 },
 {
 "id": "sgt-map",
@@ -1066,12 +1194,31 @@
 "license": "MIT"
 },
 {
+"id": "moonlander",
+"name": "Moon Lander",
+"cat": "Arcade",
+"path": "g/moonlander/",
+"thumb": "thumbs/moonlander.webp",
+"src": "https://github.com/tblazevic/moonlander",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "sgt-mosaic",
 "name": "Mosaic",
 "cat": "Logic Puzzles",
 "path": "g/sgt-mosaic/",
 "thumb": "thumbs/sgt-mosaic.webp",
 "src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "n-puzzle",
+"name": "N-Puzzle",
+"cat": "Puzzle",
+"path": "g/n-puzzle/",
+"thumb": "thumbs/n-puzzle.webp",
+"src": "https://github.com/igorgarbuz/n-puzzle",
 "license": "MIT"
 },
 {
@@ -1489,6 +1636,16 @@
 "license": "MIT"
 },
 {
+"id": "react-snake-game",
+"name": "React Snake",
+"cat": "Arcade",
+"path": "g/react-snake-game/",
+"thumb": "thumbs/react-snake-game.webp",
+"src": "https://github.com/benhurdavies/react-snake-game",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "sgt-rect",
 "name": "Rectangles",
 "cat": "Logic Puzzles",
@@ -1569,6 +1726,16 @@
 "thumb": "thumbs/rocket-game.webp",
 "src": "https://github.com/abhineetraj1/rocket-game",
 "license": "MIT"
+},
+{
+"id": "roguelike",
+"name": "Roguelike",
+"cat": "Action",
+"path": "g/roguelike/",
+"thumb": "thumbs/roguelike.webp",
+"src": "https://github.com/semibran/roguelike",
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "javascript-roulette",
@@ -1987,6 +2154,15 @@
 "keyboard": true
 },
 {
+"id": "textadventure",
+"name": "Text Adventure",
+"cat": "Action",
+"path": "g/textadventure/",
+"thumb": "thumbs/textadventure.webp",
+"src": "https://github.com/LauraCole1900/textAdventure",
+"license": "MIT"
+},
+{
 "id": "the-last-pawn",
 "name": "The Last Pawn",
 "cat": "Board & Card",
@@ -2188,6 +2364,16 @@
 "license": "MIT"
 },
 {
+"id": "typingninja",
+"name": "Typing Ninja",
+"cat": "Word & Typing",
+"path": "g/typingninja/",
+"thumb": "thumbs/typingninja.webp",
+"src": "https://github.com/Horsetoast/TypingNinja",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "clickerultimate-github-io",
 "name": "Ultimate Clicker",
 "cat": "Idle & Clicker",
@@ -2285,6 +2471,15 @@
 "thumb": "thumbs/wordled.webp",
 "src": "https://github.com/milsaware/wordled",
 "license": "GPL-3.0"
+},
+{
+"id": "words-game",
+"name": "Words Game",
+"cat": "Word & Typing",
+"path": "g/words-game/",
+"thumb": "thumbs/words-game.webp",
+"src": "https://github.com/sergiss/words-game",
+"license": "MIT"
 },
 {
 "id": "xonix-js",

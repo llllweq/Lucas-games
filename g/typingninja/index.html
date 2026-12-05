@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>TypingNinja</title>
+<link href="bundle.css" rel="stylesheet"></head>
+<body>
+    <div id="game">
+        <div id="game-init">
+            <div>
+                <h1>Type words in Chinese or pinyin and score points</h1>
+                <p>Choose your difficulty.</p>
+                <button class="button green" data-control="restart" data-mode="waiguoren">Waiguoren</button>
+                <button class="button red" data-control="restart" data-mode="normal">Normal</button>
+            </div>
+        </div>
+        <div id="game-over" class="hidden">
+            <div>
+                <h1>Game over</h1>
+                <p>You scored <span id="game-over-score" data-display="score"></span> points</p>
+                <p>Restart?</p>
+                <button class="button green" data-control="restart" data-mode="waiguoren">Waiguoren</button>
+                <button class="button red" data-control="restart" data-mode="normal">Normal</button>
+            </div>
+        </div>
+        <div id="game-controls">
+            <input type="text" id="words-input" autocomplete="off">
+            <div id="status-bar">
+                <span id="score">
+                    Score
+                    <span data-display="score"></span>
+                </span>
+                <span id="lifepoints" data-display="lives">
+                </span>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="manifest.79f9c35c17dedc902b23.js"></script><script type="text/javascript" src="vendor.8202b37d6fa5fc5b1f4e.js"></script><script type="text/javascript" src="bundle.7dac24be0d1a0f4f012a.js"></script></body>
+</html>

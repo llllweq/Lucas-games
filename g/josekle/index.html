@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Josekle</title>
+  <link rel="icon" type="image/png" href="icon32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="icon152.png" sizes="152x152">
+  <link rel="icon" type="image/png" href="icon192.png" sizes="192x192">
+  <link rel="icon" type="image/png" href="icon512.png" sizes="512x512">
+  <link rel="apple-touch-icon-precomposed" href="icon152.png" sizes="152x152">
+  <link rel="apple-touch-icon-precomposed" href="icon192.png" sizes="192x192">
+  <link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="description" content="Guess the hidden joseki. A new puzzle is available each day.">
+  <meta property="og:url" content="https://okonomichiyaki.github.io/josekle/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Josekle - A daily joseki game">
+  <meta property="og:description" content="Guess the hidden joseki. A new puzzle is available each day.">
+  <meta property="og:image" content="https://okonomichiyaki.github.io/josekle/screenshot.png">
+  <link href="css/besogo.css" rel="stylesheet" />
+  <link href="css/fill.css" rel="stylesheet" />
+  <link href="css/modal.css" rel="stylesheet" />
+  <link href="css/dark.css" rel="stylesheet" disabled="true" id="dark-css-link"/>
+  <script src="app.js"></script>
+  <script src="besogo.all.js"></script>
+  <script src="modal.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="hard.js"></script>
+  <script src="easy.js"></script>
+</head>
+<body>
+<div id="input-board" class="besogo-editor" coord="western" minpanelswidth="350" minpanelsheight="300" panels="control+tree+hint"></div>
+<div id="title"></div>
+<div id="output"></div>
+<div id="dictionary-board" class="besogo-viewer none" resize="fixed" sgf="sgf/dictionary.sgf"></div>
+<div id="notify" class="notify"><p id="notify-text"></p></div>
+<div id="help-modal" class="modal"><div class="modal-content">
+<span id="modal-close" class="modal-close">&times;</span>
+<div class="modal-stuff">
+  <p>Guess the hidden joseki by submitting move sequences.</p>
+  <img src="img/cropped.png">
+  <p>Green <svg viewBox="-45 -45 90 90"><circle cx="0" cy="0" r="38" fill="none" class="besogo-svg-correct"></circle></svg> indicate moves at the correct place and timing within the sequence.</p>
+  <p>Purple <svg viewBox="-45 -45 90 90"><circle cx="0" cy="0" r="38" fill="none" class="besogo-svg-hint"></circle></svg> indicate points that are in the sequence, but with incorrect timing and/or stone color.</p>
+  <p>Red <svg viewBox="-32 -32 64 64"><path d="m-24,-24l48,48m0,-48l-48,48" fill="none" class="besogo-svg-miss"></path></svg> indicate points that are not part of the joseki.</p>
+  <p>A new puzzle is available every day! For a greater challenge, check out <a href="#" onclick="toggleHardMode()">hard mode (click to toggle)</a>. To start with all purple hints, try <a href="#" onclick="toggleOneColor()">one color mode (click to toggle)</a></p>
+  <p>Made with 💖 by a few OGS forum users, using <a>BesoGo</a> for the goban. Find the code on <a>Github</a>.</p>
+</div></div></div>
+</body>
+</html>
