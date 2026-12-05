@@ -181,3 +181,4 @@ body {
     transform: translateX(0) translateY(0) scale(1) rotate(0deg);
   }
 }
+html,body{overflow-x:hidden}

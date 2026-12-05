@@ -51,7 +51,8 @@
 "path": "g/alieninvasion/",
 "thumb": "thumbs/alieninvasion.webp",
 "src": "https://github.com/cykod/AlienInvasion",
-"license": "GPL-2.0"
+"license": "GPL-2.0",
+"keyboard": true
 },
 {
 "id": "hc-archery",
@@ -87,7 +88,8 @@
 "path": "g/html5-asteroids/",
 "thumb": "thumbs/html5-asteroids.webp",
 "src": "https://github.com/dmcinnes/HTML5-Asteroids",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "astray",
@@ -96,7 +98,8 @@
 "path": "g/astray/",
 "thumb": "thumbs/astray.webp",
 "src": "https://github.com/wwwtyro/Astray",
-"license": "Unlicense"
+"license": "Unlicense",
+"keyboard": true
 },
 {
 "id": "avabranch",
@@ -195,7 +198,8 @@
 "path": "g/blockrain-js/",
 "thumb": "thumbs/blockrain-js.webp",
 "src": "https://github.com/Aerolab/blockrain.js",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "bouble",
@@ -213,7 +217,8 @@
 "path": "g/bounce/",
 "thumb": "thumbs/bounce.webp",
 "src": "https://github.com/import-this/bounce",
-"license": "BSD-3-Clause"
+"license": "BSD-3-Clause",
+"keyboard": true
 },
 {
 "id": "hc-breakout",
@@ -222,7 +227,8 @@
 "path": "g/hc-breakout/",
 "thumb": "thumbs/hc-breakout.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "javascript-breakout",
@@ -303,15 +309,6 @@
 "path": "g/chess/",
 "thumb": "thumbs/chess.webp",
 "src": "https://github.com/attogram/chess",
-"license": "MIT"
-},
-{
-"id": "chinesechessonline",
-"name": "Chinese Chess",
-"cat": "Board & Card",
-"path": "g/chinesechessonline/",
-"thumb": "thumbs/chinesechessonline.webp",
-"src": "https://github.com/frei-x/ChineseChessOnline",
 "license": "MIT"
 },
 {
@@ -456,7 +453,8 @@
 "path": "g/eloquentjs-a-platform-game/",
 "thumb": "thumbs/eloquentjs-a-platform-game.webp",
 "src": "https://github.com/rubychi/eloquentjs-a-platform-game",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "javascript-delta",
@@ -465,7 +463,8 @@
 "path": "g/javascript-delta/",
 "thumb": "thumbs/javascript-delta.webp",
 "src": "https://github.com/jakesgordon/javascript-delta",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "hc-dice-roll-simulator",
@@ -537,7 +536,8 @@
 "path": "g/fight-game-with-js/",
 "thumb": "thumbs/fight-game-with-js.webp",
 "src": "https://github.com/Elchin-Novruzov/Fight-game-With-JS",
-"license": "Apache-2.0"
+"license": "Apache-2.0",
+"keyboard": true
 },
 {
 "id": "sgt-filling",
@@ -609,7 +609,8 @@
 "path": "g/javascript-gauntlet/",
 "thumb": "thumbs/javascript-gauntlet.webp",
 "src": "https://github.com/jakesgordon/javascript-gauntlet",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "dz-greedysnake",
@@ -618,7 +619,8 @@
 "path": "g/dz-greedysnake/",
 "thumb": "thumbs/dz-greedysnake.webp",
 "src": "https://github.com/dizuncainiao/dz-greedysnake",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "sgt-guess",
@@ -882,24 +884,6 @@
 "license": "MIT"
 },
 {
-"id": "material-snake",
-"name": "Material Snake",
-"cat": "Arcade",
-"path": "g/material-snake/",
-"thumb": "thumbs/material-snake.webp",
-"src": "https://github.com/scriptex/material-snake",
-"license": "MIT"
-},
-{
-"id": "maze-winner",
-"name": "Maze Winner",
-"cat": "Puzzle",
-"path": "g/maze-winner/",
-"thumb": "thumbs/maze-winner.webp",
-"src": "https://github.com/colliecoder/maze-winner",
-"license": "MIT"
-},
-{
 "id": "juego-memorama-js-html5",
 "name": "Memorama",
 "cat": "Puzzle",
@@ -987,7 +971,8 @@
 "path": "g/need-for-js/",
 "thumb": "thumbs/need-for-js.webp",
 "src": "https://github.com/tinawebdev/need-for-js",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "neon-mayhem",
@@ -1032,7 +1017,8 @@
 "path": "g/ngx-snake/",
 "thumb": "thumbs/ngx-snake.webp",
 "src": "https://github.com/SamirHodzic/ngx-snake",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "hc-nonogram",
@@ -1095,7 +1081,8 @@
 "path": "g/racer/v4.final.html",
 "thumb": "thumbs/racer.webp",
 "src": "https://github.com/jakesgordon/javascript-racer",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "pacman",
@@ -1104,7 +1091,8 @@
 "path": "pacman/",
 "thumb": "thumbs/pacman.webp",
 "src": "https://github.com/mumuy/pacman",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "paint-run",
@@ -1194,7 +1182,8 @@
 "path": "g/phaser-pong/",
 "thumb": "thumbs/phaser-pong.webp",
 "src": "https://github.com/gnuwilliam/phaser-pong",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "javascript-piano",
@@ -1221,7 +1210,8 @@
 "path": "g/hc-ping-pong/",
 "thumb": "thumbs/hc-ping-pong.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "pixel-leap",
@@ -1266,7 +1256,8 @@
 "path": "pong/",
 "thumb": "thumbs/pong.webp",
 "src": "https://github.com/jakesgordon/javascript-pong",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "pong-almost-from-scratch",
@@ -1275,7 +1266,8 @@
 "path": "g/pong-almost-from-scratch/",
 "thumb": "thumbs/pong-almost-from-scratch.webp",
 "src": "https://github.com/luxedo/pong-almost-from-scratch",
-"license": "GPL-3.0"
+"license": "GPL-3.0",
+"keyboard": true
 },
 {
 "id": "prospector",
@@ -1374,7 +1366,8 @@
 "path": "g/river-raid-2k/",
 "thumb": "thumbs/river-raid-2k.webp",
 "src": "https://github.com/joaoneto/river-raid-2k",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "hc-rock-paper-scissors",
@@ -1437,15 +1430,6 @@
 "path": "g/save-the-forest/",
 "thumb": "thumbs/save-the-forest.webp",
 "src": "https://github.com/softvar/save-the-forest",
-"license": "MIT"
-},
-{
-"id": "seriesoftubes",
-"name": "Series of Tubes",
-"cat": "Puzzle",
-"path": "g/seriesoftubes/",
-"thumb": "thumbs/seriesoftubes.webp",
-"src": "https://github.com/fjaeckel/seriesoftubes",
 "license": "MIT"
 },
 {
@@ -1563,7 +1547,8 @@
 "path": "g/hc-snake/",
 "thumb": "thumbs/hc-snake.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "snake-game",
@@ -1581,7 +1566,8 @@
 "path": "g/snake-game-2d/",
 "thumb": "thumbs/snake-game-2d.webp",
 "src": "https://github.com/JefersonLucas/snake-game-2D",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "snake-io",
@@ -1626,7 +1612,8 @@
 "path": "g/spaceinvaders/",
 "thumb": "thumbs/spaceinvaders.webp",
 "src": "https://github.com/StrykerKKD/SpaceInvaders",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "hc-space-invaders",
@@ -1644,7 +1631,8 @@
 "path": "g/js-space-invaders/",
 "thumb": "thumbs/js-space-invaders.webp",
 "src": "https://github.com/MatthewPageUK/js-space-invaders",
-"license": "GPL-3.0"
+"license": "GPL-3.0",
+"keyboard": true
 },
 {
 "id": "spacewar-almost-from-scratch",
@@ -1653,7 +1641,8 @@
 "path": "g/spacewar-almost-from-scratch/",
 "thumb": "thumbs/spacewar-almost-from-scratch.webp",
 "src": "https://github.com/luxedo/spacewar-almost-from-scratch",
-"license": "GPL-3.0"
+"license": "GPL-3.0",
+"keyboard": true
 },
 {
 "id": "spike-sprint",
@@ -1698,7 +1687,8 @@
 "path": "g/star-battle/",
 "thumb": "thumbs/star-battle.webp",
 "src": "https://github.com/gd4Ark/star-battle",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "star-crasher",
@@ -1707,7 +1697,8 @@
 "path": "g/star-crasher/",
 "thumb": "thumbs/star-crasher.webp",
 "src": "https://github.com/deathraygames/star-crasher",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "star-race",
@@ -1770,7 +1761,8 @@
 "path": "g/supercold/",
 "thumb": "thumbs/supercold.webp",
 "src": "https://github.com/import-this/supercold",
-"license": "BSD-3-Clause"
+"license": "BSD-3-Clause",
+"keyboard": true
 },
 {
 "id": "swap",
@@ -1779,7 +1771,8 @@
 "path": "g/swap/",
 "thumb": "thumbs/swap.webp",
 "src": "https://github.com/nmoroze/swap",
-"license": "CC-BY-SA-4.0"
+"license": "CC-BY-SA-4.0",
+"keyboard": true
 },
 {
 "id": "taptaptap",
@@ -1815,7 +1808,8 @@
 "path": "tetris/",
 "thumb": "thumbs/tetris.webp",
 "src": "https://github.com/jakesgordon/javascript-tetris",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "the-last-pawn",
@@ -1833,7 +1827,8 @@
 "path": "g/the-melon-man/",
 "thumb": "thumbs/the-melon-man.webp",
 "src": "https://github.com/who-is-apo/The-Melon-Man",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "the-qubit-factory",
@@ -1896,7 +1891,8 @@
 "path": "g/javascript-tiny-platformer/",
 "thumb": "thumbs/javascript-tiny-platformer.webp",
 "src": "https://github.com/jakesgordon/javascript-tiny-platformer",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "hc-tower-blocks",
@@ -1932,7 +1928,8 @@
 "path": "g/javascript-tower-platformer/",
 "thumb": "thumbs/javascript-tower-platformer.webp",
 "src": "https://github.com/jakesgordon/javascript-tower-platformer",
-"license": "MIT"
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "sgt-towers",

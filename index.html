@@ -23,12 +23,13 @@ header h1{margin:0;font-size:21px;cursor:pointer;white-space:nowrap}header h1 sp
 .thumb{aspect-ratio:16/10;width:100%;display:block;object-fit:cover;background:#262a38}
 .card .name{padding:8px 10px 2px;font-weight:600;font-size:15px;line-height:1.25}
 .card .cat{padding:0 10px 9px;font-size:12px;color:#9aa0b4}
+.kbd{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:2px 6px;font-size:12px;line-height:1.4;pointer-events:none}
 .fav{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#bbb;font-size:18px;cursor:pointer;line-height:34px;padding:0}
 .fav.on{color:#ffd54a}
 #empty{display:none;text-align:center;color:#9aa0b4;padding:40px}
 #player{display:none;padding:10px 16px;max-width:1400px;margin:0 auto}
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}.bar h2{margin:0;font-size:18px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#game-frame{width:100%;height:calc(100vh - 130px);height:calc(100dvh - 130px);min-height:420px;border:0;border-radius:10px;background:#000;display:block;touch-action:manipulation}
+#game-frame{width:100%;height:calc(100vh - 130px);height:calc(100dvh - 130px);min-height:420px;border:0;border-radius:10px;background:#fff;display:block;touch-action:manipulation}
 body.playing #grid,body.playing #chips,body.playing #empty,body.playing #admin{display:none!important}body.playing #player{display:block}
 body.playing{overscroll-behavior:none}
 body.fake-fs{overflow:hidden}
@@ -165,9 +166,9 @@ function visible(){var q=$('search').value.trim().toLowerCase(),list;
  if(filter==='fav')list=favs.map(function(id){return byId[id]}).filter(Boolean);
  else if(filter==='recent')list=recent.map(function(id){return byId[id]}).filter(Boolean);
  else if(filter==='all')list=games;else list=games.filter(function(g){return g.cat===filter});
- if(q)list=list.filter(function(g){return (g.name+' '+g.cat+' '+(g.tags||[]).join(' ')).toLowerCase().indexOf(q)>=0});return list}
+ if(q)list=list.filter(function(g){return (g.name+' '+g.cat+' '+(g.keyboard?'keyboard ':'')+(g.tags||[]).join(' ')).toLowerCase().indexOf(q)>=0});return list}
 function render(){var list=visible();
- grid.innerHTML=list.map(function(g){return '<div class="card" tabindex="0" role="button" data-id="'+esc(g.id)+'"><img class="thumb" loading="lazy" decoding="async" alt="" src="'+esc(g.thumb)+'" onerror="this.style.visibility=\'hidden\'"><div class="name">'+esc(g.name)+'</div><div class="cat">'+esc(g.cat)+'</div><button class="fav'+(isFav(g.id)?' on':'')+'" data-fav="'+esc(g.id)+'" aria-label="Favorite">'+(isFav(g.id)?'★':'☆')+'</button></div>'}).join('');
+ grid.innerHTML=list.map(function(g){return '<div class="card" tabindex="0" role="button" data-id="'+esc(g.id)+'"><img class="thumb" loading="lazy" decoding="async" alt="" src="'+esc(g.thumb)+'" onerror="this.style.visibility=\'hidden\'"><div class="name">'+esc(g.name)+'</div><div class="cat">'+esc(g.cat)+'</div>'+(g.keyboard?'<span class="kbd" title="Needs a keyboard">⌨ Keyboard</span>':'')+'<button class="fav'+(isFav(g.id)?' on':'')+'" data-fav="'+esc(g.id)+'" aria-label="Favorite">'+(isFav(g.id)?'★':'☆')+'</button></div>'}).join('');
  $('empty').style.display=list.length?'none':'block';
  $('count').textContent=(list.length===games.length?games.length:list.length+' / '+games.length)+' games'}
 grid.onclick=function(e){var f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}var c=e.target.closest('.card');if(c)open(c.dataset.id)};
@@ -181,7 +182,7 @@ function updPfav(){var id=location.hash.slice(1);$('pfav').textContent=isFav(id)
 $('pfav').onclick=function(){toggleFav(location.hash.slice(1))};
 function route(){if(document.body.classList.contains('locked'))return;
  var id=decodeURIComponent(location.hash.slice(1)),g=byId[id];
- if(g){$('title').textContent=g.name;if(frame.getAttribute('src')!==g.path)frame.src=g.path;document.body.classList.add('playing');document.title=g.name+' – Lucas Games';
+ if(g){$('title').textContent=g.name+(g.keyboard?' ⌨':'');if(frame.getAttribute('src')!==g.path)frame.src=g.path;document.body.classList.add('playing');document.title=g.name+' – Lucas Games';
   recent=[id].concat(recent.filter(function(x){return x!==id})).slice(0,24);LS.set('lg_recent',recent);updPfav();window.scrollTo(0,0);setTimeout(function(){try{frame.focus()}catch(e){}},50)}
  else{document.body.classList.remove('fake-fs');frame.removeAttribute('src');frame.src='about:blank';document.body.classList.remove('playing');document.title='Lucas Games';if(filter==='recent')render()}}
 function home(){if(location.hash)history.pushState(null,'',location.pathname+location.search);document.body.classList.remove('admin-open');route()}
