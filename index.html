@@ -52,6 +52,10 @@ body.admin-open #admin{display:block}body.admin-open #grid,body.admin-open #chip
 .panel form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .panel input{background:#12141a;border:1px solid #2a2e3a;color:#fff;border-radius:8px;padding:8px 10px;font:inherit}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #2a2e3a;white-space:nowrap}th{color:#9aa0b4;font-weight:600}
+.remote{position:absolute;left:6px;bottom:44px;background:rgba(124,92,255,.85);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;line-height:1.5;pointer-events:none}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;background:#24402f;color:#8ff0b0}.pill.bad{background:#5a2330;color:#ffb0bb}.pill.rem{background:#3b2f73;color:#d0c4ff}
+tr.revoked td{opacity:.65}tr.revoked td:last-child{opacity:1}
+#testwrap{display:none;margin:0 0 12px}#testframe{width:100%;height:60vh;min-height:320px;border:0;border-radius:10px;background:#fff;display:block}
 #amsg{min-height:18px;font-size:14px;color:#ffd27a;margin:6px 0}
 /* phones */
 @media (max-width:599px){header{padding:8px 10px;gap:8px}header h1{font-size:18px;flex:1}#count,#user{display:none}header .btn{padding:8px 10px!important;min-width:0!important;font-size:15px!important}#search{order:5;flex-basis:100%}#grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}.card .name{font-size:14px}#player{padding:6px}#game-frame{height:calc(100dvh - 110px);min-height:320px}}
@@ -90,12 +94,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 </section>
 <section id="admin">
 <div class="bar"><button class="btn" id="aback">&larr; Games</button><h2>Admin</h2></div>
-<div class="tabs"><button class="btn primary" data-tab="codes">Codes</button><button class="btn" data-tab="log">Login log</button></div>
+<div class="tabs"><button class="btn primary" data-tab="codes">Codes</button><button class="btn" data-tab="log">Login log</button><button class="btn" data-tab="games">Games hosting</button></div>
 <div id="backend-note" style="display:none;color:#ffd27a;margin:8px 0 12px;font-size:15px">Connect the Google Sheet backend to manage codes and view logs</div>
 <div id="amsg"></div>
 <div class="panel" id="tab-codes">
 <form id="addform"><input id="ncode" placeholder="New code (digits)" inputmode="numeric" pattern="[0-9]{3,12}" required><input id="nwho" placeholder="Assigned to" maxlength="40" required><button class="btn" type="button" id="gen">Generate</button><button class="btn primary" type="submit">Add code</button></form>
-<table><thead><tr><th>Code</th><th>Assigned to</th><th>Created</th><th></th></tr></thead><tbody id="codes"></tbody></table>
+<table><thead><tr><th>Code</th><th>Assigned to</th><th>Created</th><th>Status</th><th></th></tr></thead><tbody id="codes"></tbody></table>
+</div>
+<div class="panel" id="tab-games" style="display:none">
+<div id="hostsum" style="margin-bottom:10px"></div>
+<div id="testwrap"><div class="bar"><h2 id="testtitle" style="font-size:16px"></h2><button class="btn" id="testclose">Close test</button></div><iframe id="testframe" title="Game test" allow="fullscreen; autoplay; gamepad"></iframe></div>
+<form onsubmit="return false"><input id="gfilter" placeholder="Filter games"><select id="hfilter" style="background:#12141a;border:1px solid #2a2e3a;color:#fff;border-radius:8px;padding:8px 10px;font:inherit"><option value="">All hosting</option><option value="local">Local</option><option value="remote">Remote</option><option value="bad">Broken</option></select></form>
+<table><thead><tr><th>Game</th><th>Hosting</th><th>Check</th><th></th></tr></thead><tbody id="gtable"></tbody></table>
 </div>
 <div class="panel" id="tab-log" style="display:none">
 <form onsubmit="return false"><input id="lfilter" placeholder="Filter by name or code"><button class="btn" type="button" id="lrefresh">Refresh</button></form>
@@ -127,12 +137,20 @@ function grantOwner(server){
  session={owner:true,admin:true,assignedTo:'Admin',code:'',token:(server&&server.token)||'',exp:(server&&server.exp)||(now+30*86400e3)};
  LS.set('lg_session',session);$('gcode').value='';setMsg('');unlock();
 }
+// Re-validates the stored session with the server (on load, every 5 min, and when the tab regains focus).
+// A removed or revoked code fails here and the user is sent back to the code gate.
+var lastCheck=0;
+function recheck(){var s=session;if(!CONFIGURED||!s||!s.token||s.dev)return;lastCheck=Date.now();
+ api({action:'check',code:s.code,token:s.token,exp:s.exp,admin:!!s.admin}).then(function(r){if(session!==s||!r||r.ok!==false)return;
+  if(s.owner){session.token='';LS.set('lg_session',session)}
+  else{LS.del('lg_session');session=null;home();document.body.classList.remove('admin-open');lock('Your access has ended (code removed or revoked). Enter a valid beta code.')}}).catch(function(){})}
+setInterval(recheck,300000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastCheck>30000)recheck()});
 function startGate(){
  if(DEV){session={assignedTo:'preview',dev:true};unlock();return}
  var s=LS.get('lg_session',null);
  if(s&&s.exp>Date.now()&&(s.token||s.owner)){session=s;unlock();
-  if(CONFIGURED&&s.token)api({action:'check',code:s.code,token:s.token,exp:s.exp,admin:!!s.admin}).then(function(r){if(r&&r.ok===false){if(s.owner){session.token='';LS.set('lg_session',session)}else{LS.del('lg_session');session=null;lock('Your access has ended. Enter a valid beta code.')}}}).catch(function(){});
-  return}
+  recheck();return}
  LS.del('lg_session');
  lock(CONFIGURED?'':'Backend not configured yet: tester codes need the Apps Script URL in config.js. The owner code still works. Preview: add ?dev to the address.','info');
 }
@@ -144,7 +162,7 @@ $('gform').onsubmit=function(e){e.preventDefault();
   if(!CONFIGURED){$('gbtn').disabled=false;setMsg('Backend not configured yet, so tester codes cannot be checked. (Preview: add ?dev to the address.)','info');return}
   api({action:'login',code:code}).then(function(r){$('gbtn').disabled=false;
    if(r&&r.ok){session={assignedTo:r.assignedTo||(r.admin?'Admin':''),code:r.admin?'':code,token:r.token,exp:r.exp,admin:!!r.admin,owner:!!r.admin};LS.set('lg_session',session);$('gcode').value='';setMsg('');unlock()}
-   else setMsg(r&&r.error==='invalid_code'?'That code is not valid.':'Could not log in. Check the code and try again.')
+   else setMsg(r&&r.error==='revoked'?'That code has been revoked. Ask Lucas for a new one.':r&&r.error==='invalid_code'?'That code is not valid.':'Could not log in. Check the code and try again.')
   }).catch(function(){$('gbtn').disabled=false;setMsg('Could not reach the server. Try again.')});
  }
  sha256hex(code).then(function(h){
@@ -157,6 +175,7 @@ $('gform').onsubmit=function(e){e.preventDefault();
 $('logout').onclick=function(){LS.del('lg_session');session=null;home();document.body.classList.remove('admin-open');lock('Logged out.','info')};
 
 /* ---------- grid ---------- */
+function hostOf(g){if(g.host)return g.host;try{return new URL(g.path,location.href).origin===location.origin?'local':'remote'}catch(e){return'local'}}
 function isFav(id){return favs.indexOf(id)>=0}
 function toggleFav(id){var i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else favs.unshift(id);LS.set('lg_favs',favs);render();updPfav()}
 function buildChips(){var cats={};games.forEach(function(g){cats[g.cat]=(cats[g.cat]||0)+1});
@@ -169,7 +188,7 @@ function visible(){var q=$('search').value.trim().toLowerCase(),list;
  else if(filter==='all')list=games;else list=games.filter(function(g){return g.cat===filter});
  if(q)list=list.filter(function(g){return (g.name+' '+g.cat+' '+(g.keyboard?'keyboard ':'')+(g.tags||[]).join(' ')).toLowerCase().indexOf(q)>=0});return list}
 function render(){var list=visible();
- grid.innerHTML=list.map(function(g){return '<div class="card" tabindex="0" role="button" data-id="'+esc(g.id)+'"><img class="thumb" loading="lazy" decoding="async" alt="" src="'+esc(g.thumb)+'" onerror="this.style.visibility=\'hidden\'"><div class="name">'+esc(g.name)+'</div><div class="cat">'+esc(g.cat)+'</div>'+(g.keyboard?'<span class="kbd" title="Needs a keyboard">⌨ Keyboard</span>':'')+'<button class="fav'+(isFav(g.id)?' on':'')+'" data-fav="'+esc(g.id)+'" aria-label="Favorite">'+(isFav(g.id)?'★':'☆')+'</button></div>'}).join('');
+ grid.innerHTML=list.map(function(g){return '<div class="card" tabindex="0" role="button" data-id="'+esc(g.id)+'"><img class="thumb" loading="lazy" decoding="async" alt="" src="'+esc(g.thumb)+'" onerror="this.style.visibility=\'hidden\'"><div class="name">'+esc(g.name)+'</div><div class="cat">'+esc(g.cat)+'</div>'+(g.keyboard?'<span class="kbd" title="Needs a keyboard">⌨ Keyboard</span>':'')+(hostOf(g)==='remote'?'<span class="remote" title="Hosted on another site">Remote</span>':'')+'<button class="fav'+(isFav(g.id)?' on':'')+'" data-fav="'+esc(g.id)+'" aria-label="Favorite">'+(isFav(g.id)?'★':'☆')+'</button></div>'}).join('');
  $('empty').style.display=list.length?'none':'block';
  $('count').textContent=(list.length===games.length?games.length:list.length+' / '+games.length)+' games'}
 grid.onclick=function(e){var f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}var c=e.target.closest('.card');if(c)open(c.dataset.id)};
@@ -183,7 +202,7 @@ function updPfav(){var id=location.hash.slice(1);$('pfav').textContent=isFav(id)
 $('pfav').onclick=function(){toggleFav(location.hash.slice(1))};
 function route(){if(document.body.classList.contains('locked'))return;
  var id=decodeURIComponent(location.hash.slice(1)),g=byId[id];
- if(g){$('title').textContent=g.name+(g.keyboard?' ⌨':'');if(frame.getAttribute('src')!==g.path)frame.src=g.path;document.body.classList.add('playing');document.title=g.name+' – Lucas Games';
+ if(g){$('title').textContent=g.name+(g.keyboard?' ⌨':'')+(hostOf(g)==='remote'?' (Remote)':'');if(frame.getAttribute('src')!==g.path)frame.src=g.path;document.body.classList.add('playing');document.title=g.name+' – Lucas Games';
   recent=[id].concat(recent.filter(function(x){return x!==id})).slice(0,24);LS.set('lg_recent',recent);updPfav();window.scrollTo(0,0);setTimeout(function(){try{frame.focus()}catch(e){}},50)}
  else{document.body.classList.remove('fake-fs');frame.removeAttribute('src');frame.src='about:blank';document.body.classList.remove('playing');document.title='Lucas Games';if(filter==='recent')render()}}
 function home(){if(location.hash)history.pushState(null,'',location.pathname+location.search);document.body.classList.remove('admin-open');route()}
@@ -206,10 +225,10 @@ function adminCall(p){p.token=session.token;p.exp=session.exp;return api(p).then
 $('adminbtn').onclick=function(){if(!session||!session.admin)return;if(location.hash)home();document.body.classList.add('admin-open');
  var ready=CONFIGURED&&session.token;$('backend-note').style.display=ready?'none':'block';
  if(ready){aMsg('');loadCodes();loadLog()}else{$('codes').innerHTML='';$('log').innerHTML='';aMsg('')}};
-document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('primary',x===b)});$('tab-codes').style.display=b.dataset.tab==='codes'?'':'none';$('tab-log').style.display=b.dataset.tab==='log'?'':'none'}});
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('primary',x===b)});$('tab-codes').style.display=b.dataset.tab==='codes'?'':'none';$('tab-log').style.display=b.dataset.tab==='log'?'':'none';$('tab-games').style.display=b.dataset.tab==='games'?'':'none';if(b.dataset.tab!=='games')closeTest();else showGames()}});
 function fmt(t){if(!t)return'';var d=new Date(t);return isNaN(d)?t:d.toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}
 function showCodes(r){if(!r||!r.ok){aMsg('Error: '+(r&&r.error||'unknown'));return}codesCache=r.codes;
- $('codes').innerHTML=r.codes.length?r.codes.map(function(c){return '<tr><td>'+esc(c.code)+'</td><td>'+esc(c.assignedTo)+'</td><td>'+esc(fmt(c.created))+'</td><td><button class="btn danger" data-rm="'+esc(c.code)+'">Remove</button></td></tr>'}).join(''):'<tr><td colspan="4">No codes yet. Add one above.</td></tr>'}
+ $('codes').innerHTML=r.codes.length?r.codes.map(function(c){return '<tr'+(c.revoked?' class="revoked"':'')+'><td>'+esc(c.code)+'</td><td>'+esc(c.assignedTo)+'</td><td>'+esc(fmt(c.created))+'</td><td>'+(c.revoked?'<span class="pill bad" title="'+esc(c.revokedAt?fmt(c.revokedAt):'')+'">Revoked</span>':'<span class="pill">Active</span>')+'</td><td><button class="btn'+(c.revoked?'':' danger')+'" data-rev="'+esc(c.code)+'" data-to="'+(c.revoked?'0':'1')+'">'+(c.revoked?'Un-revoke':'Revoke')+'</button> <button class="btn" data-rm="'+esc(c.code)+'">Remove</button></td></tr>'}).join(''):'<tr><td colspan="5">No codes yet. Add one above.</td></tr>'}
 function loadCodes(){aMsg('Loading…');adminCall({action:'listCodes'}).then(function(r){aMsg('');showCodes(r)}).catch(function(e){if(e!==0)aMsg('Could not reach the server.')})}
 function showLog(){var q=$('lfilter').value.trim().toLowerCase();
  var l=logCache.filter(function(x){return !q||(x.code+' '+x.assignedTo).toLowerCase().indexOf(q)>=0});
@@ -219,8 +238,24 @@ $('lrefresh').onclick=loadLog;$('lfilter').oninput=showLog;
 $('gen').onclick=function(){var c;do{c=String(Math.floor(100000+Math.random()*900000))}while(codesCache.some(function(x){return x.code===c}));$('ncode').value=c};
 $('addform').onsubmit=function(e){e.preventDefault();if(!CONFIGURED||!session||!session.token){aMsg('Connect the Google Sheet backend to manage codes and view logs');return}var c=$('ncode').value.trim(),who=$('nwho').value.trim();if(!/^\d{3,12}$/.test(c)){aMsg('Codes are 3–12 digits.');return}if(!who){aMsg('Enter who this code is assigned to.');return}
  aMsg('Adding…');adminCall({action:'addCode',code:c,assignedTo:who}).then(function(r){if(r.ok){aMsg('Added '+c+' for '+who+'.');$('ncode').value='';$('nwho').value='';showCodes(r)}else aMsg(r.error==='exists'?'That code already exists.':r.error==='reserved'?'That code is reserved.':r.error==='assigned_to_required'?'Enter who this code is assigned to.':'Error: '+r.error)}).catch(function(e){if(e!==0)aMsg('Could not reach the server.')})};
-$('codes').onclick=function(e){var b=e.target.closest('[data-rm]');if(!b)return;if(!confirm('Remove code '+b.dataset.rm+'? Anyone using it will be logged out.'))return;
+$('codes').onclick=function(e){var v=e.target.closest('[data-rev]');if(v){var on=v.dataset.to==='1';
+  if(on&&!confirm('Revoke code '+v.dataset.rev+'? It stops working immediately and anyone using it is kicked out at their next check (within ~5 minutes or when they reopen the site).'))return;
+  aMsg(on?'Revoking…':'Restoring…');adminCall({action:'revokeCode',code:v.dataset.rev,revoked:on}).then(function(r){
+   if(r&&r.error==='unknown_action'){aMsg('The backend does not support revoke yet. Paste the updated apps-script/Code.gs into Apps Script and redeploy a new version.');return}
+   if(r&&r.ok){aMsg(on?'Revoked '+v.dataset.rev+'. Anyone using it is logged out.':'Un-revoked '+v.dataset.rev+'. Old sessions stay logged out; they must enter the code again.');showCodes(r);loadLog()}else aMsg('Error: '+(r&&r.error||'unknown'))}).catch(function(e){if(e!==0)aMsg('Could not reach the server.')});return}
+ var b=e.target.closest('[data-rm]');if(!b)return;if(!confirm('Remove code '+b.dataset.rm+'? Anyone using it will be logged out.'))return;
  adminCall({action:'removeCode',code:b.dataset.rm}).then(function(r){aMsg(r.ok?'Removed.':'Error: '+r.error);showCodes(r)}).catch(function(){})};
+
+/* ---------- games hosting (admin) ---------- */
+function showGames(){var rem=games.filter(function(g){return hostOf(g)==='remote'}),bad=games.filter(function(g){return g.checked==='broken'});
+ $('hostsum').innerHTML='<b>'+(games.length-rem.length)+'</b> local (files on this site) · <b>'+rem.length+'</b> remote (loaded from another site) · <b>'+bad.length+'</b> failed the last hosting check'+(rem.length?'':'<div style="color:#9aa0b4;font-size:13px;margin-top:4px">Every game runs from this site, so nothing depends on another website.</div>');
+ var q=$('gfilter').value.trim().toLowerCase(),h=$('hfilter').value;
+ var l=games.filter(function(g){return(!q||(g.name+' '+g.id).toLowerCase().indexOf(q)>=0)&&(!h||(h==='bad'?g.checked==='broken':hostOf(g)===h))});
+ $('gtable').innerHTML=l.length?l.slice(0,400).map(function(g){var r=hostOf(g)==='remote';return '<tr><td>'+esc(g.name)+'</td><td><span class="pill'+(r?' rem':'')+'">'+(r?'Remote':'Local')+'</span></td><td>'+(g.checked==='broken'?'<span class="pill bad">Broken</span>':g.checked==='ok'?'<span class="pill">OK</span>':'<span style="color:#9aa0b4">not checked</span>')+'</td><td><button class="btn" data-test="'+esc(g.id)+'">Test</button></td></tr>'}).join(''):'<tr><td colspan="4">No games match.</td></tr>'}
+function closeTest(){$('testwrap').style.display='none';$('testframe').src='about:blank'}
+$('gfilter').oninput=showGames;$('hfilter').onchange=showGames;$('testclose').onclick=closeTest;
+$('gtable').onclick=function(e){var b=e.target.closest('[data-test]');if(!b)return;var g=byId[b.dataset.test];if(!g)return;
+ $('testtitle').textContent='Testing: '+g.name+' ('+hostOf(g)+')';$('testwrap').style.display='block';$('testframe').src=g.path;$('testwrap').scrollIntoView({block:'start'})};
 
 /* ---------- boot ---------- */
 fetch('games.json').then(function(r){return r.json()}).then(function(list){games=list;list.forEach(function(g){byId[g.id]=g});buildChips();render();startGate()})

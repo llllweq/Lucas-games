@@ -330,3 +330,9 @@ Changes from upstream (all games): removed analytics, ads, social widgets, remot
 | XOR Logic | `g/xor/` | Puzzle | https://github.com/import-this/xor | BSD-3-Clause |
 | Yet Another Idle RPG | `g/yet-another-idle-rpg/` | Idle & Clicker | https://github.com/miktaew/yet-another-idle-rpg | MIT |
 | Zip-It Puzzle | `g/zip-it-puzzle-game/` | Puzzle | https://github.com/kyakub/zip-it-puzzle-game | MIT |
+
+## Admin tools
+- Codes tab: Revoke / Un-revoke (keeps the row and logs the event; kills live sessions) and Remove. Needs the updated `apps-script/Code.gs` deployed.
+- Games hosting tab: local vs remote counts, last check result, and a Test button per game.
+- `python3 tools/check-hosting.py [--write]` re-runs the hosting check and writes `host` / `checked` into games.json.
+- `node tools/test-code-gs.js` tests the Apps Script logic with stubs.

@@ -2,7 +2,8 @@
  * Lucas Games – beta access backend (Google Apps Script web app).
  *
  * Bound to a PRIVATE Google Sheet with two tabs:
- *   Codes: Code | Assigned To | Created | Note
+ *   Codes: Code | Assigned To | Created | Note | Revoked | Revoked At   (last two added by the revoke feature;
+ *          older sheets without them keep working, headers are added automatically on first revoke)
  *   Log:   Time | Code | Assigned To | Type
  *
  * Script Properties (Project Settings > Script properties):
@@ -34,6 +35,7 @@ function doPost(e) {
       case 'listCodes':  return json_(admin_(req, listCodes_));
       case 'addCode':    return json_(admin_(req, addCode_));
       case 'removeCode': return json_(admin_(req, removeCode_));
+      case 'revokeCode': return json_(admin_(req, revokeCode_));
       case 'getLog':     return json_(admin_(req, getLog_));
       default:           return json_({ ok: false, error: 'unknown_action' });
     }
@@ -56,6 +58,7 @@ function login_(req) {
   }
   var row = findCode_(code);
   if (!row) { Utilities.sleep(1200); return { ok: false, error: 'invalid_code' }; }
+  if (row.revoked) { appendLog_(code, row.assignedTo, 'blocked (revoked)'); Utilities.sleep(1200); return { ok: false, error: 'revoked' }; }
   appendLog_(code, row.assignedTo, 'tester');
   var texp = now + TESTER_DAYS * 86400e3;
   // Tester response: only their own session info. Never other codes, names or log rows.
@@ -69,7 +72,13 @@ function check_(req) {
   if (req.admin) return { ok: token === sign_('admin', exp), admin: true };
   var code = cleanCode_(req.code);
   if (!code || token !== sign_(code, exp)) return { ok: false };
-  return { ok: !!findCode_(code), admin: false }; // removing a code revokes its sessions
+  // Removing OR revoking a code kills its sessions. Sessions issued before the code's last revoke
+  // (or before it was re-created) stay dead even if the code is later un-revoked.
+  var row = findCode_(code);
+  if (!row || row.revoked) return { ok: false };
+  var issued = exp - TESTER_DAYS * 86400e3;
+  if (row.revokedAt && issued <= row.revokedAt) return { ok: false };
+  return { ok: true, admin: false };
 }
 
 function admin_(req, fn) {
@@ -88,7 +97,8 @@ function listCodes_() {
   for (var i = 1; i < vals.length; i++) {
     if (String(vals[i][0]) === '') continue;
     out.push({ code: String(vals[i][0]), assignedTo: String(vals[i][1] || ''),
-               created: vals[i][2] ? new Date(vals[i][2]).toISOString() : '', note: String(vals[i][3] || '') });
+               created: vals[i][2] ? new Date(vals[i][2]).toISOString() : '', note: String(vals[i][3] || ''),
+               revoked: isRevoked_(vals[i][4]), revokedAt: vals[i][5] ? new Date(vals[i][5]).toISOString() : '' });
   }
   return { ok: true, codes: out };
 }
@@ -102,7 +112,8 @@ function addCode_(req) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     if (findCode_(code)) return { ok: false, error: 'exists' };
-    sheet_('Codes').appendRow([safe_(code), safe_(who), new Date(), safe_(String(req.note || '').slice(0, 100))]);
+    var now = new Date(); // 6th column = sessions issued before this moment are invalid (guards against re-created codes)
+    sheet_('Codes').appendRow([safe_(code), safe_(who), now, safe_(String(req.note || '').slice(0, 100)), '', now]);
   } finally { lock.releaseLock(); }
   return listCodes_();
 }
@@ -114,6 +125,29 @@ function removeCode_(req) {
     var sh = sheet_('Codes'), vals = sh.getDataRange().getValues();
     for (var i = vals.length - 1; i >= 1; i--) if (String(vals[i][0]) === code) sh.deleteRow(i + 1);
   } finally { lock.releaseLock(); }
+  return listCodes_();
+}
+
+// Revoke (or un-revoke with revoked:false) a code. The row is kept for history; the event is logged.
+// A revoked code cannot log in and every existing session using it fails its next 'check'.
+function revokeCode_(req) {
+  var code = cleanCode_(req.code);
+  if (!code) return { ok: false, error: 'bad_code' };
+  var revoke = req.revoked !== false, found = null;
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = sheet_('Codes'), vals = sh.getDataRange().getValues();
+    if (String(sh.getRange(1, 5).getValue()) === '') sh.getRange(1, 5).setValue('Revoked');
+    if (String(sh.getRange(1, 6).getValue()) === '') sh.getRange(1, 6).setValue('Revoked At');
+    for (var i = 1; i < vals.length; i++) {
+      if (String(vals[i][0]).replace(/^'/, '') !== code) continue;
+      found = { assignedTo: String(vals[i][1] || '') };
+      sh.getRange(i + 1, 5).setValue(revoke ? 'revoked' : '');
+      if (revoke) sh.getRange(i + 1, 6).setValue(new Date()); // kept after un-revoke so old sessions stay dead
+    }
+  } finally { lock.releaseLock(); }
+  if (!found) return { ok: false, error: 'not_found' };
+  appendLog_(code, found.assignedTo, revoke ? 'revoked' : 'unrevoked');
   return listCodes_();
 }
 
@@ -139,10 +173,15 @@ function getLog_(req) {
 function findCode_(code) {
   var vals = sheet_('Codes').getDataRange().getValues();
   for (var i = 1; i < vals.length; i++) {
-    if (String(vals[i][0]).replace(/^'/, '') === code) return { row: i + 1, assignedTo: String(vals[i][1] || '') };
+    if (String(vals[i][0]).replace(/^'/, '') === code) {
+      return { row: i + 1, assignedTo: String(vals[i][1] || ''), revoked: isRevoked_(vals[i][4]),
+               revokedAt: vals[i][5] ? new Date(vals[i][5]).getTime() : 0 };
+    }
   }
   return null;
 }
+
+function isRevoked_(v) { return String(v || '').toLowerCase() === 'revoked'; }
 
 function appendLog_(code, assignedTo, type) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -154,7 +193,7 @@ function sheet_(name) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
-    sh.appendRow(name === 'Codes' ? ['Code', 'Assigned To', 'Created', 'Note'] : ['Time', 'Code', 'Assigned To', 'Type']);
+    sh.appendRow(name === 'Codes' ? ['Code', 'Assigned To', 'Created', 'Note', 'Revoked', 'Revoked At'] : ['Time', 'Code', 'Assigned To', 'Type']);
     sh.setFrozenRows(1);
     if (name === 'Codes') sh.getRange('A:A').setNumberFormat('@'); // keep codes as text
   }
