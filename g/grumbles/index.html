@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><script>window.ga=window.ga||function(){};window.gtag=window.gtag||function(){};window.dataLayer=window.dataLayer||[];window._gaq=window._gaq||[];</script>
+    <meta charset="utf-8" />
+    <title>Grumbles the Wizard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Grumbles the Wizard" />
+    <meta property="og:url" content="https://timkurvers.github.io/grumbles/" />
+    <meta property="og:description" content="A text-adventure game featuring Grumbles the Wizard on a quest to rescue a missing princess." />
+
+    <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/game.css" />
+
+    
+  </head>
+  <body>
+    <div class="game">
+      <div id="output">
+        <div class="response info">
+          Welcome to Grumbles the Wizard, a text-adventure game!
+
+          There’s a <strong>letter</strong> in your inventory.
+          Type <strong>TRACE&nbsp;letter</strong> to read it.
+
+          GLHF
+
+          PS: Stuck? Use the <a target="_blank">walkthrough</a>.
+          PPS: Interested in code? Browse the project on <a target="_blank">GitHub</a>.
+        </div>
+      </div>
+
+      <form id="input-form">
+        <label id="prompt" for="input">&gt;</label>
+        <input type="text" id="input" autocomplete="off" autofocus placeholder="..." />
+      </form>
+    </div>
+
+    <script type="module" src="./src/index.js"></script>
+  </body>
+</html>

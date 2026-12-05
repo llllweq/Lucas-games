@@ -110,6 +110,16 @@
 "license": "MIT"
 },
 {
+"id": "asteroid-attack",
+"name": "Asteroid Attack",
+"cat": "Shooter",
+"path": "g/asteroid-attack/",
+"thumb": "thumbs/asteroid-attack.webp",
+"src": "https://github.com/CodeChefVIT/Asteroid-Attack",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "asteroidgame",
 "name": "Asteroid Game",
 "cat": "Shooter",
@@ -341,6 +351,16 @@
 "license": "MIT"
 },
 {
+"id": "brick-pong",
+"name": "Brick Pong",
+"cat": "Arcade",
+"path": "g/brick-pong/",
+"thumb": "thumbs/brick-pong.webp",
+"src": "https://github.com/edisonjude90/brick-pong",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "sgt-bridges",
 "name": "Bridges",
 "cat": "Logic Puzzles",
@@ -557,6 +577,15 @@
 "license": "MIT"
 },
 {
+"id": "cross-word-game",
+"name": "Crossword",
+"cat": "Word & Typing",
+"path": "g/cross-word-game/",
+"thumb": "thumbs/cross-word-game.webp",
+"src": "https://github.com/rakibtg/Cross-Word-Game",
+"license": "MIT"
+},
+{
 "id": "sgt-cube",
 "name": "Cube",
 "cat": "Logic Puzzles",
@@ -661,6 +690,15 @@
 "license": "MIT"
 },
 {
+"id": "draughtsjs",
+"name": "Draughts",
+"cat": "Board & Card",
+"path": "g/draughtsjs/",
+"thumb": "thumbs/draughtsjs.webp",
+"src": "https://github.com/gartz/draughtsjs",
+"license": "MIT"
+},
+{
 "id": "drunkenviking",
 "name": "Drunken Viking",
 "cat": "Puzzle",
@@ -676,6 +714,15 @@
 "path": "g/EightQueens/",
 "thumb": "thumbs/EightQueens.webp",
 "src": "https://github.com/attogram/EightQueens",
+"license": "MIT"
+},
+{
+"id": "tower-defense-game",
+"name": "Elemental Tower Defense",
+"cat": "Strategy",
+"path": "g/tower-defense-game/",
+"thumb": "thumbs/tower-defense-game.webp",
+"src": "https://github.com/frandyjayr/Tower-Defense-Game",
 "license": "MIT"
 },
 {
@@ -864,6 +911,15 @@
 "keyboard": true
 },
 {
+"id": "grumbles",
+"name": "Grumbles",
+"cat": "Action",
+"path": "g/grumbles/",
+"thumb": "thumbs/grumbles.webp",
+"src": "https://github.com/timkurvers/grumbles",
+"license": "MIT"
+},
+{
 "id": "sgt-guess",
 "name": "Guess",
 "cat": "Logic Puzzles",
@@ -942,6 +998,15 @@
 "path": "g/hexahedral/",
 "thumb": "thumbs/hexahedral.webp",
 "src": "https://github.com/mminer/hexahedral",
+"license": "MIT"
+},
+{
+"id": "hexsweep",
+"name": "Hexsweep",
+"cat": "Puzzle",
+"path": "g/hexsweep/",
+"thumb": "thumbs/hexsweep.webp",
+"src": "https://github.com/kianPk/hexsweep",
 "license": "MIT"
 },
 {
@@ -1195,6 +1260,15 @@
 "path": "g/hc-mastermind/",
 "thumb": "thumbs/hc-mastermind.webp",
 "src": "https://github.com/he-is-talha/html-css-javascript-games",
+"license": "MIT"
+},
+{
+"id": "pixi-game-match3",
+"name": "Match 3",
+"cat": "Puzzle",
+"path": "g/pixi-game-match3/",
+"thumb": "thumbs/pixi-game-match3.webp",
+"src": "https://github.com/xiaozhu188/pixi-game-match3",
 "license": "MIT"
 },
 {
@@ -1777,6 +1851,16 @@
 "license": "MIT"
 },
 {
+"id": "retro-touch-type",
+"name": "Retro Touch Type",
+"cat": "Word & Typing",
+"path": "g/retro-touch-type/",
+"thumb": "thumbs/retro-touch-type.webp",
+"src": "https://github.com/krutisfood/retro-touch-type",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "hc-reversi",
 "name": "Reversi",
 "cat": "Board & Card",
@@ -2062,6 +2146,16 @@
 "keyboard": true
 },
 {
+"id": "snake-ai",
+"name": "Snake AI",
+"cat": "Arcade",
+"path": "g/snake-ai/",
+"thumb": "thumbs/snake-ai.webp",
+"src": "https://github.com/pbinggeser/snake-ai",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "the-snake-game",
 "name": "Snake Game",
 "cat": "Arcade",
@@ -2072,12 +2166,41 @@
 "keyboard": true
 },
 {
+"id": "snake-lab",
+"name": "Snake Lab",
+"cat": "Arcade",
+"path": "g/snake-lab/",
+"thumb": "thumbs/snake-lab.webp",
+"src": "https://github.com/yangshangkun2006/snake-lab",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "snake-io",
 "name": "Snake.io",
 "cat": "Arcade",
 "path": "g/snake-io/",
 "thumb": "thumbs/snake-io.webp",
 "src": "https://github.com/bibhuticoder/snake.io",
+"license": "MIT"
+},
+{
+"id": "snakey",
+"name": "Snakey",
+"cat": "Arcade",
+"path": "g/snakey/",
+"thumb": "thumbs/snakey.webp",
+"src": "https://github.com/pablolimo/snakey",
+"license": "MIT",
+"keyboard": true
+},
+{
+"id": "sokoban",
+"name": "Sokoban",
+"cat": "Puzzle",
+"path": "g/sokoban/",
+"thumb": "thumbs/sokoban.webp",
+"src": "https://github.com/CGQAQ/sokoban",
 "license": "MIT"
 },
 {
@@ -2154,6 +2277,16 @@
 "thumb": "thumbs/spacewar-almost-from-scratch.webp",
 "src": "https://github.com/luxedo/spacewar-almost-from-scratch",
 "license": "GPL-3.0",
+"keyboard": true
+},
+{
+"id": "speed-typing-game",
+"name": "Speed Typing",
+"cat": "Word & Typing",
+"path": "g/speed-typing-game/",
+"thumb": "thumbs/speed-typing-game.webp",
+"src": "https://github.com/TheNewC0der-24/Speed-Typing-Game",
+"license": "MIT",
 "keyboard": true
 },
 {
@@ -2249,6 +2382,15 @@
 "license": "MIT"
 },
 {
+"id": "sudoku-game",
+"name": "Sudoku Game",
+"cat": "Puzzle",
+"path": "g/sudoku-game/",
+"thumb": "thumbs/sudoku-game.webp",
+"src": "https://github.com/bogdanmoale/Sudoku-Game",
+"license": "MIT"
+},
+{
 "id": "sudoku",
 "name": "Sudoku Pro",
 "cat": "Puzzle",
@@ -2285,6 +2427,15 @@
 "src": "https://github.com/nmoroze/swap",
 "license": "CC-BY-SA-4.0",
 "keyboard": true
+},
+{
+"id": "symon-says",
+"name": "Symon Says",
+"cat": "Puzzle",
+"path": "g/symon-says/",
+"thumb": "thumbs/symon-says.webp",
+"src": "https://github.com/bocaletto-luca/Symon-Says",
+"license": "GPL-3.0"
 },
 {
 "id": "tanks",
@@ -2340,6 +2491,15 @@
 "path": "g/textadventure/",
 "thumb": "thumbs/textadventure.webp",
 "src": "https://github.com/LauraCole1900/textAdventure",
+"license": "MIT"
+},
+{
+"id": "the-chompus-game",
+"name": "The Chompus",
+"cat": "Arcade",
+"path": "g/the-chompus-game/",
+"thumb": "thumbs/the-chompus-game.webp",
+"src": "https://github.com/evgeny-rov/the-chompus-game",
 "license": "MIT"
 },
 {
@@ -2561,6 +2721,24 @@
 "thumb": "thumbs/clickerultimate-github-io.webp",
 "src": "https://github.com/clickerultimate/clickerultimate.github.io",
 "license": "GPL-3.0"
+},
+{
+"id": "ultimate-tic-tac-toe",
+"name": "Ultimate Tic-Tac-Toe",
+"cat": "Logic Puzzles",
+"path": "g/ultimate-tic-tac-toe/",
+"thumb": "thumbs/ultimate-tic-tac-toe.webp",
+"src": "https://github.com/VoxDroid/Ultimate-Tic-Tac-Toe",
+"license": "MIT"
+},
+{
+"id": "unbeatable-tic-tac-toe",
+"name": "Unbeatable Tic-Tac-Toe",
+"cat": "Logic Puzzles",
+"path": "g/unbeatable-tic-tac-toe/",
+"thumb": "thumbs/unbeatable-tic-tac-toe.webp",
+"src": "https://github.com/ahr9n/unbeatable-tic-tac-toe",
+"license": "MIT"
 },
 {
 "id": "sgt-undead",
