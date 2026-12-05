@@ -1,0 +1,34 @@
+{
+  "name": "cga-jam",
+  "version": "1.0.0",
+  "description": "Game for the CGA Game Jam",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oliverbenns/cga-jam.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/oliverbenns/cga-jam/issues"
+  },
+  "homepage": "https://github.com/oliverbenns/cga-jam#readme",
+  "devDependencies": {
+    "babel-core": "^6.24.1",
+    "babel-loader": "^7.0.0",
+    "babel-preset-es2015": "^6.24.1",
+    "babel-preset-stage-2": "^6.24.1",
+    "expose-loader": "^0.7.3",
+    "webpack": "^2.5.0",
+    "webpack-dev-server": "^2.4.5"
+  },
+  "scripts": {
+    "develop": "webpack-dev-server --hot --inline",
+    "build": "NODE_ENV=production webpack",
+    "deploy": "NODE_ENV=production webpack && chmod +x ./deploy.sh && ./deploy.sh"
+  },
+  "dependencies": {
+    "lodash": "^4.17.4",
+    "phaser": "^2.6.2"
+  }
+}

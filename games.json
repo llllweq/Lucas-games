@@ -54,6 +54,16 @@
 "license": "GPL-3.0"
 },
 {
+"id": "adventures-of-red",
+"name": "Adventures of Red",
+"cat": "Platformer",
+"path": "g/adventures-of-red/",
+"thumb": "thumbs/adventures-of-red.webp",
+"src": "https://github.com/RedEdge967/adventures-of-red",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "javascript-ai-rock-paper-scissors",
 "name": "AI Rock Paper Scissors",
 "cat": "Board & Card",
@@ -182,6 +192,15 @@
 "thumb": "thumbs/big2small.webp",
 "src": "https://github.com/mdsteele/big2small",
 "license": "GPL-3.0"
+},
+{
+"id": "billiards",
+"name": "Billiards",
+"cat": "Arcade",
+"path": "g/billiards/",
+"thumb": "thumbs/billiards.webp",
+"src": "https://github.com/Kimeiga/billiards",
+"license": "MIT"
 },
 {
 "id": "sgt-blackbox",
@@ -313,6 +332,15 @@
 "license": "MIT"
 },
 {
+"id": "2d-breakout-game",
+"name": "Breakout 2D",
+"cat": "Arcade",
+"path": "g/2d-breakout-game/",
+"thumb": "thumbs/2d-breakout-game.webp",
+"src": "https://github.com/SaraSanchezL/2D-breakout-game",
+"license": "MIT"
+},
+{
 "id": "sgt-bridges",
 "name": "Bridges",
 "cat": "Logic Puzzles",
@@ -382,6 +410,15 @@
 "path": "g/carrot-defense/",
 "thumb": "thumbs/carrot-defense.webp",
 "src": "https://github.com/ALGSN1386/carrot-defense",
+"license": "MIT"
+},
+{
+"id": "cga-jam",
+"name": "CGA Ricochet",
+"cat": "Arcade",
+"path": "g/cga-jam/",
+"thumb": "thumbs/cga-jam.webp",
+"src": "https://github.com/oliverbenns/cga-jam",
 "license": "MIT"
 },
 {
@@ -538,6 +575,16 @@
 "license": "MIT"
 },
 {
+"id": "cursed-snake",
+"name": "Cursed Snake",
+"cat": "Arcade",
+"path": "g/cursed-snake/",
+"thumb": "thumbs/cursed-snake.webp",
+"src": "https://github.com/CursedPrograms/cursed-snake",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "cursedsouls",
 "name": "Cursed Souls",
 "cat": "Action",
@@ -563,6 +610,16 @@
 "path": "g/eloquentjs-a-platform-game/",
 "thumb": "thumbs/eloquentjs-a-platform-game.webp",
 "src": "https://github.com/rubychi/eloquentjs-a-platform-game",
+"license": "MIT",
+"keyboard": true
+},
+{
+"id": "deathrider",
+"name": "Death Rider",
+"cat": "Racing",
+"path": "g/deathrider/",
+"thumb": "thumbs/deathrider.webp",
+"src": "https://github.com/tricsi/deathrider",
 "license": "MIT",
 "keyboard": true
 },
@@ -619,6 +676,25 @@
 "path": "g/EightQueens/",
 "thumb": "thumbs/EightQueens.webp",
 "src": "https://github.com/attogram/EightQueens",
+"license": "MIT"
+},
+{
+"id": "evade-and-destroy",
+"name": "Evade and Destroy",
+"cat": "Shooter",
+"path": "g/evade-and-destroy/",
+"thumb": "thumbs/evade-and-destroy.webp",
+"src": "https://github.com/mikkun/evade-and-destroy",
+"license": "MIT",
+"keyboard": true
+},
+{
+"id": "evolution-chess",
+"name": "Evolution Chess",
+"cat": "Board & Card",
+"path": "g/evolution-chess/",
+"thumb": "thumbs/evolution-chess.webp",
+"src": "https://github.com/shrechochek/evolution-chess",
 "license": "MIT"
 },
 {
@@ -686,6 +762,15 @@
 "license": "Apache-2.0"
 },
 {
+"id": "fortify",
+"name": "Fortify",
+"cat": "Strategy",
+"path": "g/fortify/",
+"thumb": "thumbs/fortify.webp",
+"src": "https://github.com/remarkablegames/fortify",
+"license": "MIT"
+},
+{
 "id": "4playerchess",
 "name": "Four-Player Chess",
 "cat": "Board & Card",
@@ -730,6 +815,15 @@
 "src": "https://github.com/jakesgordon/javascript-gauntlet",
 "license": "MIT",
 "keyboard": true
+},
+{
+"id": "geniusgame",
+"name": "Genius Memory Game",
+"cat": "Puzzle",
+"path": "g/geniusgame/",
+"thumb": "thumbs/geniusgame.webp",
+"src": "https://github.com/rafaelfachinelli/geniusgame",
+"license": "MIT"
 },
 {
 "id": "go",
@@ -920,6 +1014,15 @@
 "path": "g/josekle/",
 "thumb": "thumbs/josekle.webp",
 "src": "https://github.com/okonomichiyaki/josekle",
+"license": "MIT"
+},
+{
+"id": "js-card-game",
+"name": "JS Card Game",
+"cat": "Board & Card",
+"path": "g/js-card-game/",
+"thumb": "thumbs/js-card-game.webp",
+"src": "https://github.com/KauanMO/js-card-game",
 "license": "MIT"
 },
 {
@@ -1232,6 +1335,15 @@
 "keyboard": true
 },
 {
+"id": "hockey-game",
+"name": "Neon Air Hockey",
+"cat": "Arcade",
+"path": "g/hockey-game/",
+"thumb": "thumbs/hockey-game.webp",
+"src": "https://github.com/armin-panahi/hockey-game",
+"license": "MIT"
+},
+{
 "id": "neon-mayhem",
 "name": "Neon Mayhem",
 "cat": "Action",
@@ -1431,6 +1543,16 @@
 "thumb": "thumbs/sgt-pegs.webp",
 "src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
 "license": "MIT"
+},
+{
+"id": "phaser-platformer",
+"name": "Phaser Platformer",
+"cat": "Platformer",
+"path": "g/phaser-platformer/",
+"thumb": "thumbs/phaser-platformer.webp",
+"src": "https://github.com/feldhaus/phaser-platformer",
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "phaser-pong",
@@ -1757,6 +1879,15 @@
 "keyboard": true
 },
 {
+"id": "runekeeper",
+"name": "Rune Keeper",
+"cat": "Strategy",
+"path": "g/runekeeper/",
+"thumb": "thumbs/runekeeper.webp",
+"src": "https://github.com/arikwex/runekeeper",
+"license": "MIT"
+},
+{
 "id": "sgt-samegame",
 "name": "Same Game",
 "cat": "Logic Puzzles",
@@ -1856,12 +1987,31 @@
 "license": "MIT"
 },
 {
+"id": "skyline-runner",
+"name": "Skyline Runner",
+"cat": "Arcade",
+"path": "g/skyline-runner/",
+"thumb": "thumbs/skyline-runner.webp",
+"src": "https://github.com/Wjd0011/skyline-runner",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "sgt-slant",
 "name": "Slant",
 "cat": "Logic Puzzles",
 "path": "g/sgt-slant/",
 "thumb": "thumbs/sgt-slant.webp",
 "src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+"license": "MIT"
+},
+{
+"id": "puzzlegame",
+"name": "Slide Puzzle",
+"cat": "Puzzle",
+"path": "g/puzzlegame/",
+"thumb": "thumbs/puzzlegame.webp",
+"src": "https://github.com/IIIStudio/PuzzleGame",
 "license": "MIT"
 },
 {
@@ -1912,6 +2062,16 @@
 "keyboard": true
 },
 {
+"id": "the-snake-game",
+"name": "Snake Game",
+"cat": "Arcade",
+"path": "g/the-snake-game/",
+"thumb": "thumbs/the-snake-game.webp",
+"src": "https://github.com/gknpp23/the_snake_game",
+"license": "MIT",
+"keyboard": true
+},
+{
 "id": "snake-io",
 "name": "Snake.io",
 "cat": "Arcade",
@@ -1937,6 +2097,16 @@
 "thumb": "thumbs/sgt-solo.webp",
 "src": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
 "license": "MIT"
+},
+{
+"id": "space-drifter",
+"name": "Space Drifter",
+"cat": "Arcade",
+"path": "g/space-drifter/",
+"thumb": "thumbs/space-drifter.webp",
+"src": "https://github.com/bence-toth/space-drifter",
+"license": "MIT",
+"keyboard": true
 },
 {
 "id": "spacehuggers",
@@ -2114,6 +2284,16 @@
 "thumb": "thumbs/swap.webp",
 "src": "https://github.com/nmoroze/swap",
 "license": "CC-BY-SA-4.0",
+"keyboard": true
+},
+{
+"id": "tanks",
+"name": "Tanks",
+"cat": "Shooter",
+"path": "g/tanks/",
+"thumb": "thumbs/tanks.webp",
+"src": "https://github.com/remarkablegames/tanks",
+"license": "MIT",
 "keyboard": true
 },
 {
@@ -2419,6 +2599,15 @@
 "license": "MIT"
 },
 {
+"id": "unscramble",
+"name": "Unscramble",
+"cat": "Word & Typing",
+"path": "g/unscramble/",
+"thumb": "thumbs/unscramble.webp",
+"src": "https://github.com/rahul-kabra/unscramble",
+"license": "MIT"
+},
+{
 "id": "sgt-untangle",
 "name": "Untangle",
 "cat": "Logic Puzzles",
@@ -2506,6 +2695,15 @@
 "path": "g/yet-another-idle-rpg/",
 "thumb": "thumbs/yet-another-idle-rpg.webp",
 "src": "https://github.com/miktaew/yet-another-idle-rpg",
+"license": "MIT"
+},
+{
+"id": "zip-it-puzzle-game",
+"name": "Zip-It Puzzle",
+"cat": "Puzzle",
+"path": "g/zip-it-puzzle-game/",
+"thumb": "thumbs/zip-it-puzzle-game.webp",
+"src": "https://github.com/kyakub/zip-it-puzzle-game",
 "license": "MIT"
 }
 ]

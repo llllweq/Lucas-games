@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><script>window.ga=window.ga||function(){};window.gtag=window.gtag||function(){};window.dataLayer=window.dataLayer||[];window._gaq=window._gaq||[];</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zip-It! Puzzle Game</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    
+    
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="content">
+            <div class="logo">
+                <img src="assets/logo.png" alt="Zip-IT Logo">
+                <h1>Zip-It! Puzzle Game</h1>
+            </div>
+            <div class="game-info">
+                <div id="levelDisplay" class="text">Level: 1</div>
+                <div id="timer" class="text">Time: 00:00</div>
+                <div id="pointsDisplay" class="text">Points: 0</div>
+                <button id="soundToggle" class="info-button" title="Mute/Unmute Sounds">Sound: On</button>
+            </div>
+        </div>
+
+        <div class="puzzle-area">
+            <div id="puzzleGrid" class="puzzle-grid"></div>
+            <svg id="pathSvg" class="path-svg">
+                <defs>
+                    <linearGradient id="pathGradient" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+                        <stop id="gradStop1" offset="0%" stop-color="#ff8a00" />
+                        <stop id="gradStop2" offset="100%" stop-color="#873cff" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <svg id="numbersSvg" class="numbers-svg"></svg>
+            <div id="pauseOverlay" class="pause-overlay">
+                <span>The game is paused.<br />Click <b>"Continue"</b> to resume</span>
+            </div>
+        </div>
+
+        <button id="nextLevelButton" class="next-level-button" style="display: none;">Next Level</button>
+
+        <div class="buttons">
+            <button id="undoButton">Undo</button>
+            <button id="clearPathButton">Clear Path</button>
+            <button id="resetLevelButton">Reset Level</button>
+            <button id="restartGameButton">Restart Game</button>
+            <button id="pauseButton">Pause</button>
+        </div>
+    </div>
+
+    <div id="messageContainer"></div>
+
+    <div id="restartModalOverlay" class="modal-overlay">
+        <div id="restartModal" class="modal">
+            <h2>Confirm Restart</h2>
+            <p class="modal-message">
+                Warning! Your current game progress (level and points) will be reset. Are you sure you want to restart?
+            </p>
+            <div class="modal-buttons">
+                <button id="modalConfirmRestart" class="modal-button modal-button-confirm">OK</button>
+                <button id="modalCancelRestart" class="modal-button modal-button-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="soundTick" src="assets/tick.mp3" preload="auto"></audio>
+    <audio id="soundError" src="assets/error.mp3" preload="auto"></audio>
+    <audio id="soundWin" src="assets/win.mp3" preload="auto"></audio>
+    <audio id="soundLose" src="assets/lose.mp3" preload="auto"></audio>
+
+    <script type="module" src="scripts/main.js"></script>
+</body>
+
+</html>
