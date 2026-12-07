@@ -2155,6 +2155,17 @@
 "checked": "ok"
 },
 {
+"id": "quiltspan",
+"name": "Quiltspan",
+"cat": "Simulation",
+"path": "g/quiltspan/",
+"thumb": "thumbs/quiltspan.webp",
+"src": "https://github.com/llllweq/Lucas-games",
+"license": "MIT",
+"host": "local",
+"checked": "ok"
+},
+{
 "id": "hc-quiz",
 "name": "Quiz",
 "cat": "Word & Typing",
