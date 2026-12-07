@@ -108,19 +108,23 @@
     return "Finding work";
   }
 
+  function inTraining(s) {
+    return s.school === "college" || s.school === "trade";
+  }
+
   function livingCost(s) {
     var cost = 0;
-    var inTraining = s.school === "college" || s.school === "trade";
     if (s.school === "college") cost += 7000;
     if (s.school === "trade") cost += 3500;
-    if (s.age >= 18 && !inTraining) {
-      if (s.job && !s.retired) cost += 10000 + Math.round(s.job.salary * 0.22);
-      else if (s.retired) cost += 9000;
-      else cost += 8000;
+    if (s.age >= 18 && !inTraining(s)) {
+      if (s.job && !s.retired) cost += 7000 + Math.round(s.job.salary * 0.58);
+      else if (s.retired) cost += 7500 + Math.round((s.job ? s.job.salary : 0) * 0.18);
+      else cost += 5500;
     }
-    if (s.partner && s.partner.married) cost += 3000;
-    cost += s.kids.length * 4000;
-    cost += s.pets.length * 700;
+    if (s.partner && s.partner.married) cost += 2500;
+    cost += (s.kids || []).length * 3500;
+    cost += (s.pets || []).length * 600;
+    if (s.mon > 100000) cost += Math.round((s.mon - 100000) * 0.04);
     return cost;
   }
 
@@ -224,12 +228,39 @@
   function save() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
   }
+  function migrate(s) {
+    if (!s.log) s.log = [];
+    if (!s.highlights) s.highlights = [];
+    if (!s.kids) s.kids = [];
+    if (!s.pets) s.pets = [];
+    if (!s.parents) s.parents = [];
+    if (!s.flags) s.flags = {};
+    if (s.hap == null) s.hap = 50;
+    if (s.hth == null) s.hth = 50;
+    if (s.smt == null) s.smt = 50;
+    if (s.lks == null) s.lks = 50;
+    if (s.mon == null) s.mon = 0;
+    if (s.age == null) s.age = 0;
+    if (s.flags.married && s.partner && !s.partner.married) {
+      delete s.flags.married;
+      if (s.flags.proposeWait == null) s.flags.proposeWait = s.age;
+    }
+    if (s.flags.kidGrown && s.kids.length) {
+      var grown = s.kids.filter(function (k) { return k.age >= 18; }).slice().sort(function (a, b) { return b.age - a.age; });
+      if (grown[0]) grown[0].grownNoted = true;
+      delete s.flags.kidGrown;
+    }
+    return s;
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (!s || !s.name) return null;
+      s = migrate(s);
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e2) {}
       return s;
     } catch (e) { return null; }
   }
@@ -250,7 +281,10 @@
   }
 
   function pickEvent(s) {
-    var forced = EVENTS.filter(function (e) { return e.forced && evOk(e, s); });
+    var forced = EVENTS.filter(function (e) {
+      var isForced = e.forced === true || (typeof e.forced === "function" && e.forced(s));
+      return isForced && evOk(e, s);
+    });
     if (forced.length) return forced[0];
     var pool = EVENTS.filter(function (e) { return !e.forced && evOk(e, s); });
     if (!pool.length || chance(0.18)) return null;
@@ -322,12 +356,12 @@
       income += s.job.salary;
       s.job.years += 1;
       if (s.job.years > 0 && s.job.years % 6 === 0) {
-        s.job.salary = Math.round(s.job.salary * 1.12);
+        s.job.salary = Math.round(s.job.salary * 1.06);
         s.job.title = /Senior |Lead |Head /.test(s.job.title) ? s.job.title : "Senior " + s.job.title;
         log(s, "I received a raise at work. I now earn " + money(s.job.salary) + " a year.");
       }
     }
-    if (s.retired && s.job) income += Math.round(s.job.salary * 0.45);
+    if (s.retired && s.job) income += Math.round(s.job.salary * 0.35);
     if (s.age < 18) income += 400;
     var cost = livingCost(s);
     var net = income - cost;
@@ -340,7 +374,7 @@
     if (s.age > 50) apply(s, { hth: chance(0.5) ? -1 : 0 });
     if (s.age > 70) apply(s, { hth: -1 });
     if (s.job && !s.retired) apply(s, { smt: chance(0.3) ? 1 : 0, hap: chance(0.15) ? -1 : 0 });
-    if (!s.job && s.age >= 22 && !s.school && !s.retired) apply(s, { hap: -2, mon: -500 });
+    if (!s.job && s.age >= 22 && !inTraining(s) && !s.retired) apply(s, { hap: -1, mon: -200 });
     if (s.hap < 20) apply(s, { hth: -2 });
     if (s.partner && s.partner.close > 70) apply(s, { hap: 1 });
   }
@@ -579,14 +613,24 @@
         { label: "Stay home and save", fx: { hap: -2, mon: 0 }, do: function (s) { s.partner.close = clamp(s.partner.close - 4, 0, 100); },
           log: "I stayed home to save money, which was practical and a little cold." }
       ]},
-    { id: "propose", min: 22, max: 55, once: "married", when: function (s) { return s.partner && !s.partner.married && s.partner.years >= 2 && s.partner.close >= 60; },
+    { id: "propose", min: 22, max: 70,
+      forced: function (s) { return !s.flags.proposeAsked || s.flags.proposeWait != null; },
+      onStart: function (s) { s.flags.proposeAsked = true; },
+      when: function (s) {
+        if (!s.partner || s.partner.married || s.partner.years < 2 || s.partner.close < 60) return false;
+        if (s.flags.proposeWait != null && s.age < s.flags.proposeWait + 4) return false;
+        return true;
+      },
       text: function (s) { return "After " + s.partner.years + " years together, the idea of a shared last name stopped feeling strange."; },
       choices: [
         { label: "Get married",
-          do: function (s) { s.partner.married = true; s.partner.close = clamp(s.partner.close + 10, 0, 100); },
+          do: function (s) { s.partner.married = true; s.partner.close = clamp(s.partner.close + 10, 0, 100); s.flags.married = true; },
           fx: { hap: 12, mon: -1500 },
           log: function (s) { return "I married " + s.partner.name + "."; }, highlight: true },
-        { label: "Keep things as they are", fx: { hap: -1 }, log: "I left the question alone for now." }
+        { label: "Keep things as they are",
+          fx: { hap: -1 },
+          do: function (s) { s.flags.proposeWait = s.age; },
+          log: "I left the question alone for now." }
       ]},
     { id: "rough-patch", min: 22, max: 70, when: function (s) { return s.partner && s.partner.close < 50; },
       text: function (s) { return "Things with " + s.partner.name + " had grown short and sharp."; },
@@ -835,9 +879,13 @@
         { label: "Listen all the way through", fx: { hap: 3 }, log: "I listened all the way through, which was what was needed." },
         { label: "Offer advice immediately", fx: { hap: 0 }, log: "I offered advice immediately, which was only half useful." }
       ]},
-    { id: "kid-grown", min: 40, max: 70, once: "kidGrown", when: function (s) { return s.kids.some(function (k) { return k.age === 18; }); },
+    { id: "kid-grown", min: 36, max: 80, forced: true, when: function (s) { return s.kids.some(function (k) { return k.age >= 18 && !k.grownNoted; }); },
+      onStart: function (s) {
+        var k = s.kids.filter(function (k) { return k.age >= 18 && !k.grownNoted; })[0];
+        if (k) { k.grownNoted = true; s.flags.grownKid = k.name; }
+      },
       text: function (s) {
-        var k = s.kids.filter(function (k) { return k.age === 18; })[0];
+        var k = s.kids.filter(function (k) { return k.name === s.flags.grownKid; })[0] || s.kids.filter(function (k) { return k.age >= 18; })[0];
         return k.name + " turned eighteen and started talking about leaving.";
       },
       choices: [
@@ -1020,13 +1068,14 @@
     render();
   }
 
-  function spendTimeWith(who) {
+  function spendTimeWith(who, whoName) {
     if (!state || state.dead || state.pending) return;
     if (state.yearActs >= ACTS_PER_YEAR) return;
     lastFx = apply(state, { hap: 4 });
     if (who === "partner" && state.partner) state.partner.close = clamp(state.partner.close + 6, 0, 100);
     state.yearActs += 1;
-    log(state, "I made time for " + (who === "partner" && state.partner ? state.partner.name : who) + ".");
+    var label = whoName || (who === "partner" && state.partner ? state.partner.name : who);
+    log(state, "I made time for " + label + ".");
     save();
     drawer = "people";
     render();
@@ -1073,7 +1122,10 @@
     var restart = document.getElementById("restart");
     if (begin) begin.onclick = function () { state = newLife(); view = "play"; save(); render(); };
     if (cont) cont.onclick = function () { state = existing; view = "play"; render(); };
-    if (restart) restart.onclick = function () { state = newLife(); view = "play"; save(); render(); };
+    if (restart) restart.onclick = function () {
+      if (!window.confirm("Start a new life? This will erase your current life.")) return;
+      state = newLife(); view = "play"; save(); render();
+    };
   }
 
   function summaryHtml(s) {
@@ -1134,7 +1186,7 @@
 
     app.innerHTML =
       '<div class="play">' +
-        '<div class="top"><div><h1 class="wordmark">Quiltspan</h1><p class="byline">by Lucas Games</p></div><div class="age-badge">Age ' + s.age + "</div></div>" +
+        '<div class="top"><div><h1 class="wordmark">Quiltspan</h1><p class="byline">by Lucas Games</p></div><div class="top-id"><span class="top-name">' + esc(s.name) + '</span><div class="age-badge">Age ' + s.age + "</div></div></div>" +
         '<div class="wrap">' +
           '<section class="idcard stitch">' +
             '<div class="face" aria-hidden="true">' + face(s) + "</div>" +
@@ -1178,6 +1230,10 @@
     if (bp) bp.onclick = function () { drawer = "people"; render(); };
     if (bg) bg.onclick = advanceYear;
     bindDrawer();
+    if (pending) {
+      var yb = document.querySelector(".yearbox");
+      if (yb) yb.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function renderDrawer() {
@@ -1221,12 +1277,12 @@
       inner = "<h3>People</h3><p class=\"sub\">Family, partners, and the animals who stay.</p>";
       s.parents.forEach(function (p) {
         inner += '<div class="row"><div class="left"><strong>' + esc(p.name) + "</strong><span>Parent" + (p.alive ? " · age " + p.age : " · died at " + p.age) + "</span></div>" +
-          (p.alive ? '<button class="btn ghost" data-time="parent">Spend time</button>' : "") + "</div>";
+          (p.alive ? '<button class="btn ghost" data-time="parent" data-name="' + esc(p.name) + '">Spend time</button>' : "") + "</div>";
       });
       if (s.partner) {
         inner += '<div class="row"><div class="left"><strong>' + esc(s.partner.name) + "</strong><span>" +
           (s.partner.married ? "Spouse" : "Partner") + " · age " + s.partner.age + " · closeness " + s.partner.close +
-          "</span></div><button class=\"btn ghost\" data-time=\"partner\">Spend time</button></div>";
+          "</span></div><button class=\"btn ghost\" data-time=\"partner\" data-name=\"" + esc(s.partner.name) + "\">Spend time</button></div>";
         if (!s.partner.married && s.partner.years >= 1) {
           inner += '<div class="list-actions"><button class="act" id="marry"><strong>Propose a marriage</strong><span>Share a household on purpose</span></button>' +
             '<button class="act" id="breakup"><strong>End the relationship</strong><span>Go your own ways</span></button></div>';
@@ -1238,11 +1294,11 @@
       }
       s.kids.forEach(function (k) {
         inner += '<div class="row"><div class="left"><strong>' + esc(k.name) + "</strong><span>Child · age " + k.age + "</span></div>" +
-          '<button class="btn ghost" data-time="child">Spend time</button></div>';
+          '<button class="btn ghost" data-time="child" data-name="' + esc(k.name) + '">Spend time</button></div>';
       });
       s.pets.forEach(function (p) {
         inner += '<div class="row"><div class="left"><strong>' + p.emoji + " " + esc(p.name) + "</strong><span>" + esc(p.kind) + " · age " + p.age + "</span></div>" +
-          '<button class="btn ghost" data-time="pet">Spend time</button></div>';
+          '<button class="btn ghost" data-time="pet" data-name="' + esc(p.name) + '">Spend time</button></div>';
       });
     }
     inner += '<button class="btn ghost full close" id="close-drawer">Close</button>';
@@ -1296,7 +1352,7 @@
       };
     });
     Array.prototype.forEach.call(shade.querySelectorAll("[data-time]"), function (btn) {
-      btn.onclick = function () { spendTimeWith(btn.getAttribute("data-time")); };
+      btn.onclick = function () { spendTimeWith(btn.getAttribute("data-time"), btn.getAttribute("data-name")); };
     });
     var m = document.getElementById("marry");
     if (m) m.onclick = function () {

@@ -13,9 +13,10 @@
   --stitch:#d7c8b4;
   --shadow:0 10px 28px rgba(44,38,32,.1);
   --radius:16px;
+  --dock-h:72px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--linen);color:var(--ink)}
+html,body{margin:0;height:100%;max-height:100%;overflow:hidden;background:var(--linen);color:var(--ink)}
 body{
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   line-height:1.45;
@@ -24,7 +25,7 @@ body{
 }
 button,input{font:inherit}
 button{cursor:pointer}
-#app{min-height:100%;min-height:100dvh;display:flex;flex-direction:column}
+#app{height:100%;max-height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 
 /* quilt stitch utility */
 .stitch{
@@ -36,22 +37,29 @@ button{cursor:pointer}
 
 /* ---- start / end screens ---- */
 .splash, .obit{
-  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:28px 20px calc(28px + env(safe-area-inset-bottom));
+  flex:1;min-height:0;overflow:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;justify-content:safe center;
+  padding:28px 20px 0;
   text-align:center;gap:14px;
   background-color:var(--linen);
 }
-.brand-patches{display:grid;grid-template-columns:repeat(6,18px);gap:4px;margin-bottom:6px}
+.brand-patches{display:grid;grid-template-columns:repeat(6,18px);gap:4px;margin-bottom:6px;flex-shrink:0}
 .brand-patches i{display:block;width:18px;height:18px;border-radius:3px}
 .byline{margin:4px 0 0;color:var(--muted);font-weight:650;font-size:15px;letter-spacing:.03em}
 .top .byline{margin:0;font-size:12px;line-height:1.2}
 .splash h1, .obit h1{
   font-family:Palatino,"Palatino Linotype",Georgia,"Times New Roman",serif;
-  font-weight:700;font-size:clamp(36px,8vw,56px);margin:0;color:var(--plum-deep);letter-spacing:.02em;
+  font-weight:700;font-size:clamp(32px,7vw,56px);margin:0;color:var(--plum-deep);letter-spacing:.02em;
 }
 .tag{color:var(--muted);max-width:28em;margin:0 auto}
 .who{font-size:18px;max-width:26em;margin:8px auto 0}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.actions{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  position:sticky;bottom:0;z-index:3;
+  width:100%;margin-top:auto;
+  padding:12px 0 calc(14px + env(safe-area-inset-bottom));
+  background:var(--linen);
+}
 .btn{
   border:0;border-radius:999px;padding:12px 22px;min-height:44px;
   background:var(--plum);color:#fff;font-weight:650;
@@ -66,19 +74,26 @@ button{cursor:pointer}
 .btn.full{width:100%}
 
 /* ---- play layout ---- */
-.play{flex:1;display:flex;flex-direction:column;min-height:100%;min-height:100dvh}
+.play{flex:1;display:flex;flex-direction:column;min-height:0;height:100%;max-height:100%;overflow:hidden}
 .top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 14px 8px;padding-top:max(10px,env(safe-area-inset-top));
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;
+  padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));
+  background:var(--linen);z-index:6;
 }
 .wordmark{
   font-family:Palatino,"Palatino Linotype",Georgia,serif;
   font-size:22px;font-weight:700;color:var(--plum-deep);margin:0;
 }
+.top-id{display:flex;align-items:center;gap:8px;min-width:0}
+.top-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;color:var(--plum-deep)}
 .age-badge{
-  background:var(--plum);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;
+  background:var(--plum);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;flex-shrink:0;
 }
-.wrap{flex:1;display:flex;flex-direction:column;gap:12px;padding:0 14px 12px;width:100%;max-width:880px;margin:0 auto}
+.wrap{
+  flex:1;min-height:0;overflow:auto;
+  display:flex;flex-direction:column;gap:12px;
+  padding:0 14px 12px;width:100%;max-width:880px;margin:0 auto;
+}
 @media (min-width:800px){
   .wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;align-items:start}
   .idcard,.stats{grid-column:1}
@@ -128,20 +143,33 @@ button{cursor:pointer}
 
 .journal{
   background:var(--paper);border:2px dashed var(--stitch);border-radius:var(--radius);
-  padding:12px 12px 4px;max-height:38vh;overflow:auto;min-height:140px;
+  padding:12px 12px 4px;max-height:none;overflow:visible;min-height:80px;
 }
 .journal h3{margin:0 12px 8px;font-family:Palatino,Georgia,serif;font-size:18px;color:var(--plum-deep)}
 .entry{padding:8px 12px;border-top:1px dashed var(--stitch);font-size:14px}
 .entry .yr{font-weight:800;color:var(--plum);margin-right:6px}
 
 .dock{
-  display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:8px;
+  display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:8px;flex-shrink:0;
   padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,transparent,var(--linen) 20%);
-  position:sticky;bottom:0;
+  background:var(--linen);
+  z-index:6;
 }
 .dock .btn{padding:12px 8px;font-size:14px;text-align:center}
 .dock .agebtn{background:var(--rust);box-shadow:0 4px 0 #7a341e;font-size:16px}
+
+@media (max-height:500px){
+  .splash, .obit{padding:12px 16px 0;gap:8px;justify-content:flex-start}
+  .splash h1, .obit h1{font-size:clamp(26px,9vh,40px)}
+  .tag,.who{font-size:14px}
+  .brand-patches{margin-bottom:0}
+  .top{padding:6px 10px}
+  .wordmark{font-size:18px}
+  .idcard{display:none} /* name and age stay in the sticky header */
+  .wrap{gap:8px;padding:0 10px 8px}
+  .yearbox{padding:10px}
+  .journal{min-height:0}
+}
 
 /* ---- drawers ---- */
 .shade{
@@ -172,7 +200,7 @@ button{cursor:pointer}
 .act span{display:block;color:var(--muted);font-size:12px;font-weight:500}
 .close{margin-top:12px}
 
-.obit .summary{text-align:left;width:min(440px,100%);padding:14px 16px;margin-top:6px}
+.obit .summary{text-align:left;width:min(440px,100%);padding:14px 16px;margin-top:6px;flex:0 0 auto}
 .obit .summary p{margin:6px 0}
 .muted{color:var(--muted)}
 .toast-row{min-height:1.2em}
