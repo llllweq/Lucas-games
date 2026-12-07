@@ -43,6 +43,8 @@ button{cursor:pointer}
 }
 .brand-patches{display:grid;grid-template-columns:repeat(6,18px);gap:4px;margin-bottom:6px}
 .brand-patches i{display:block;width:18px;height:18px;border-radius:3px}
+.byline{margin:4px 0 0;color:var(--muted);font-weight:650;font-size:15px;letter-spacing:.03em}
+.top .byline{margin:0;font-size:12px;line-height:1.2}
 .splash h1, .obit h1{
   font-family:Palatino,"Palatino Linotype",Georgia,"Times New Roman",serif;
   font-weight:700;font-size:clamp(36px,8vw,56px);margin:0;color:var(--plum-deep);letter-spacing:.02em;

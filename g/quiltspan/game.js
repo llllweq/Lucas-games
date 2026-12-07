@@ -1057,7 +1057,7 @@
 
   function renderSplash(existing) {
     var body = patches() +
-      "<h1>Quiltspan</h1>" +
+      "<h1>Quiltspan</h1><p class=\"byline\">by Lucas Games</p>" +
       '<p class="tag">A whole life, stitched one year at a time. Names, places and days are made up. Nothing here is copied from anyone else&rsquo;s game.</p>';
     if (existing && !existing.dead) {
       body += '<p class="who">A life is already in progress: <strong>' + esc(existing.name) + "</strong>, age " + existing.age + ", in " + esc(existing.country) + ".</p>" +
@@ -1095,7 +1095,7 @@
 
   function renderObit() {
     app.innerHTML = '<div class="obit">' + patches() +
-      "<h1>Quiltspan</h1>" +
+      "<h1>Quiltspan</h1><p class=\"byline\">by Lucas Games</p>" +
       '<p class="tag">The last patch is in place.</p>' +
       '<div class="summary stitch">' + summaryHtml(state) + "</div>" +
       '<div class="actions"><button class="btn gold" id="newlife">New Life</button></div></div>';
@@ -1134,7 +1134,7 @@
 
     app.innerHTML =
       '<div class="play">' +
-        '<div class="top"><h1 class="wordmark">Quiltspan</h1><div class="age-badge">Age ' + s.age + "</div></div>" +
+        '<div class="top"><div><h1 class="wordmark">Quiltspan</h1><p class="byline">by Lucas Games</p></div><div class="age-badge">Age ' + s.age + "</div></div>" +
         '<div class="wrap">' +
           '<section class="idcard stitch">' +
             '<div class="face" aria-hidden="true">' + face(s) + "</div>" +
