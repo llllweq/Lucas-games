@@ -72,7 +72,7 @@ tr.revoked td{opacity:.65}tr.revoked td:last-child{opacity:1}
 </style></head><body class="locked">
 <div id="gate"><form id="gform" autocomplete="off">
 <h2><span style="color:#7c5cff">Lucas</span> Games</h2><p>Beta access. Enter the beta code you were given.</p>
-<input id="gcode" placeholder="Beta code" inputmode="numeric" pattern="[0-9]*" maxlength="12" required autofocus>
+<input id="gcode" type="password" placeholder="Beta code" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>
 <button class="btn primary" id="gbtn" type="submit">Enter</button>
 <div id="gmsg"></div>
 <div id="gby">Made by Lucas McClung</div>
@@ -177,6 +177,9 @@ $('gform').onsubmit=function(e){e.preventDefault();
 $('logout').onclick=function(){LS.del('lg_session');session=null;home();document.body.classList.remove('admin-open');lock('Logged out.','info')};
 
 /* ---------- grid ---------- */
+// Quiltspan: version tag on the iframe URL so browsers fetch the updated game instead of a cached old copy.
+var QUILTSPAN_V='20261208';
+function gameSrc(g){return g.id==='quiltspan'?g.path+(g.path.indexOf('?')>=0?'&':'?')+'v='+QUILTSPAN_V:g.path}
 function hostOf(g){if(g.host)return g.host;try{return new URL(g.path,location.href).origin===location.origin?'local':'remote'}catch(e){return'local'}}
 function isFav(id){return favs.indexOf(id)>=0}
 function toggleFav(id){var i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else favs.unshift(id);LS.set('lg_favs',favs);render();updPfav()}
@@ -204,7 +207,7 @@ function updPfav(){var id=location.hash.slice(1);$('pfav').textContent=isFav(id)
 $('pfav').onclick=function(){toggleFav(location.hash.slice(1))};
 function route(){if(document.body.classList.contains('locked'))return;
  var id=decodeURIComponent(location.hash.slice(1)),g=byId[id];
- if(g){$('title').textContent=g.name+(g.keyboard?' ⌨':'')+(hostOf(g)==='remote'?' (Remote)':'');if(frame.getAttribute('src')!==g.path)frame.src=g.path;document.body.classList.add('playing');document.title=g.name+' – Lucas Games';
+ if(g){$('title').textContent=g.name+(g.keyboard?' ⌨':'')+(hostOf(g)==='remote'?' (Remote)':'');var fsrc=gameSrc(g);if(frame.getAttribute('src')!==fsrc)frame.src=fsrc;document.body.classList.add('playing');document.title=g.name+' – Lucas Games';
   recent=[id].concat(recent.filter(function(x){return x!==id})).slice(0,24);LS.set('lg_recent',recent);updPfav();window.scrollTo(0,0);setTimeout(function(){try{frame.focus()}catch(e){}},50)}
  else{document.body.classList.remove('fake-fs');frame.removeAttribute('src');frame.src='about:blank';document.body.classList.remove('playing');document.title='Lucas Games';if(filter==='recent')render()}}
 function home(){if(location.hash)history.pushState(null,'',location.pathname+location.search);document.body.classList.remove('admin-open');route()}
@@ -272,7 +275,7 @@ function showGames(){var rem=games.filter(function(g){return hostOf(g)==='remote
 function closeTest(){$('testwrap').style.display='none';$('testframe').src='about:blank'}
 $('gfilter').oninput=showGames;$('hfilter').onchange=showGames;$('testclose').onclick=closeTest;
 $('gtable').onclick=function(e){var b=e.target.closest('[data-test]');if(!b)return;var g=byId[b.dataset.test];if(!g)return;
- $('testtitle').textContent='Testing: '+g.name+' ('+hostOf(g)+')';$('testwrap').style.display='block';$('testframe').src=g.path;$('testwrap').scrollIntoView({block:'start'})};
+ $('testtitle').textContent='Testing: '+g.name+' ('+hostOf(g)+')';$('testwrap').style.display='block';$('testframe').src=gameSrc(g);$('testwrap').scrollIntoView({block:'start'})};
 
 /* ---------- boot ---------- */
 fetch('games.json').then(function(r){return r.json()}).then(function(list){games=list;list.forEach(function(g){byId[g.id]=g});buildChips();render();startGate()})

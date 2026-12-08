@@ -245,6 +245,7 @@
       delete s.flags.married;
       if (s.flags.proposeWait == null) s.flags.proposeWait = s.age;
     }
+    if (s.age >= 18 && s.job && s.job.title === "Weekend clerk") s.job = null;
     if (s.flags.kidGrown && s.kids.length) {
       var grown = s.kids.filter(function (k) { return k.age >= 18; }).slice().sort(function (a, b) { return b.age - a.age; });
       if (grown[0]) grown[0].grownNoted = true;
@@ -421,6 +422,7 @@
     state.age += 1;
     state.yearActs = 0;
     agePeople(state);
+    endTeenJob(state);
     yearlyMoney(state);
     drift(state);
 
@@ -469,6 +471,13 @@
 
   function article(word) {
     return /^[aeiou]/i.test(word) ? "an " : "a ";
+  }
+
+  function endTeenJob(s) {
+    if (s.age >= 18 && s.job && s.job.title === "Weekend clerk") {
+      s.job = null;
+      log(s, "My weekend job ended when school did.");
+    }
   }
 
   function hire(s, job) {
@@ -690,7 +699,7 @@
       onStart: function (s) { var j = pickOffer(s); s.flags.offer = j ? j.title : null; },
       text: function (s) {
         return s.flags.offer
-          ? "It was time to land steady work. A place needed a " + s.flags.offer.toLowerCase() + "."
+          ? "It was time to land steady work. A place needed " + article(s.flags.offer) + s.flags.offer.toLowerCase() + "."
           : "It was time to look for steady work, but openings were thin this year.";
       },
       choices: [
@@ -722,7 +731,7 @@
       text: "The workplace shrank, and my name was on the shorter list.",
       choices: [
         { label: "Take the news and start looking",
-          do: function (s) { log(s, "I was let go from my job as a " + s.job.title + ".", true); s.job = null; },
+          do: function (s) { log(s, "I was let go from my job as " + article(s.job.title) + s.job.title.toLowerCase() + ".", true); s.job = null; },
           fx: { hap: -10, mon: 800 }, highlight: true },
         { label: "Argue for a better settlement",
           do: function (s) { log(s, "I lost the job, but I bargained for a little more pay on the way out.", true); s.job = null; },
@@ -1116,7 +1125,8 @@
       body += '<div class="actions"><button class="btn gold" id="begin">Start a life</button></div>';
     }
     app.className = "";
-    app.innerHTML = '<div class="splash">' + body + "</div>";
+    var sActs = body.indexOf('<div class="actions">');
+    app.innerHTML = '<div class="splash"><div class="endscreen-scroll">' + body.slice(0, sActs) + "</div>" + body.slice(sActs) + "</div>";
     var begin = document.getElementById("begin");
     var cont = document.getElementById("continue");
     var restart = document.getElementById("restart");
@@ -1146,12 +1156,13 @@
   }
 
   function renderObit() {
-    app.innerHTML = '<div class="obit">' + patches() +
+    app.innerHTML = '<div class="obit"><div class="endscreen-scroll">' + patches() +
       "<h1>Quiltspan</h1><p class=\"byline\">by Lucas Games</p>" +
       '<p class="tag">The last patch is in place.</p>' +
       '<div class="summary stitch">' + summaryHtml(state) + "</div>" +
-      '<div class="actions"><button class="btn gold" id="newlife">New Life</button></div></div>';
+      '</div><div class="actions"><button class="btn gold" id="newlife">New Life</button></div></div>';
     document.getElementById("newlife").onclick = function () {
+      if (!window.confirm("Start a new life? This will clear this life's summary.")) return;
       state = newLife();
       view = "play";
       lastFx = [];
@@ -1321,7 +1332,7 @@
     var q = document.getElementById("quit-job");
     if (q) q.onclick = function () {
       if (state.job) {
-        log(state, "I left my job as a " + state.job.title + ".");
+        log(state, "I left my job as " + article(state.job.title) + state.job.title.toLowerCase() + ".");
         state.job = null;
         apply(state, { hap: -2 });
         save(); render();
