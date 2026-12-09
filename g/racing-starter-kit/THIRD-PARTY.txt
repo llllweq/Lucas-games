@@ -1,0 +1,1 @@
+Bundled in js/main.bundle.js: three.js 0.185.1 (MIT, three.js authors), crashcat 0.0.3 (MIT, Isaac Mason). Game assets by Kenney (CC0).

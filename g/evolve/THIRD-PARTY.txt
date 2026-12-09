@@ -1,0 +1,1 @@
+Bundled libraries (lib/): jQuery 3.6.3, Vue 2.7.14, Buefy 0.9.22, Popper 2.9.2, SortableJS 1.10.2, Chart.js 3.8.2 (all MIT); lz-string, html5sortable, weather-icons (MIT/OFL).
